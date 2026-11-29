@@ -5,12 +5,14 @@ on:
     paths:
       - "device/**"
       - "docs/**"
+      - "upstream-sources.yml"
       - "README.md"
       - ".github/workflows/profile-validation.yml"
   pull_request:
     paths:
       - "device/**"
       - "docs/**"
+      - "upstream-sources.yml"
       - "README.md"
       - ".github/workflows/profile-validation.yml"
   workflow_dispatch:
@@ -25,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate YAML profile
+      - name: Validate device profile
         run: |
           python - <<'PY'
           import yaml
@@ -39,5 +41,45 @@ jobs:
           assert profile["device"]["storage_gb"] == 128
           assert profile["project"]["target_android"] == 16
           assert profile["evidence"]["physical_device_boot_test_android16"] == "not_tested"
-          print("Profile validation passed. No ROM or flashable image was built.")
+          print("Device profile validation passed.")
+          PY
+
+      - name: Validate pinned upstream sources and release gates
+        run: |
+          python - <<'PY'
+          import re
+          import yaml
+          from pathlib import Path
+
+          data = yaml.safe_load(Path("upstream-sources.yml").read_text())
+          assert data["schema_version"] == 1
+          assert data["device"]["model"] == "SM-A315F"
+          assert data["device"]["soc"] == "MT6768"
+          assert data["device"]["vendor_baseline"] == "A315FXXS5DXB1"
+          assert data["device"]["android_vendor"] == 12
+
+          sources = data["sources"]
+          assert len(sources) >= 3
+          names = {source["name"] for source in sources}
+          assert "UN1CA Android 16 / One UI 8 build system" in names
+          assert "MT6768 Galaxy A31 porting kit" in names
+          assert "Samsung Galaxy A31 kernel" in names
+
+          for source in sources:
+              assert source["repository"].startswith("https://github.com/")
+              assert source["branch"]
+              assert re.fullmatch(r"[0-9a-f]{40}", source["reviewed_commit"]), source["name"]
+
+          gates = data["release_gates"]
+          required = {
+              "device-specific-build-path-reviewed",
+              "source-and-dependency-licenses-reviewed",
+              "stock-vendor-and-partition-baseline-verified",
+              "encryption-and-sdp-preservation-reviewed",
+              "build-reproducibility-and-artifact-provenance",
+              "physical-device-hardware-validation",
+          }
+          assert required.issubset(set(gates))
+          print(f"Validated {len(sources)} pinned upstream sources and {len(gates)} release gates.")
+          print("This is metadata validation only; it does not build or authorize flashing a ROM.")
           PY
