@@ -52,7 +52,33 @@ jobs:
           assert target["release_status"]["flashable_package_enabled"] is False
           assert target["release_status"]["physical_device_boot_verified"] is False
           assert Path("device/a31/README.md").is_file()
-          print("Device profile and non-flashing A31 scaffold validation passed.")
+          contract = yaml.safe_load(Path("device/a31/target-contract.yml").read_text())
+          assert contract["target"]["model"] == "SM-A315F"
+          assert contract["target"]["soc"] == "MT6768"
+          assert contract["evidence"]["vendor_baseline"]["build"] == "A315FXXS5DXB1"
+          assert contract["evidence"]["vendor_baseline"]["image_acquired"] is False
+          assert contract["evidence"]["boot_image"]["status"] == "source-documented-awaiting-exact-image-verification"
+          assert contract["evidence"]["storage_and_crypto"]["inline_crypt_required"] is True
+          assert contract["evidence"]["storage_and_crypto"]["samsung_sdp_required"] is True
+          assert contract["kernel"]["compatibility_reference"]["version"] == "4.14.186"
+          assert contract["kernel"]["experimental_port"]["allowed_for_daily_release"] is False
+          assert contract["integration"]["unica_a31_target_exists"] is False
+          assert contract["integration"]["target_adapter_implemented"] is False
+          assert contract["safety_gates"]["proprietary_firmware_committed"] is False
+          assert contract["safety_gates"]["automated_device_write_operations"] is False
+          assert contract["safety_gates"]["automated_partition_formatting"] is False
+          assert contract["safety_gates"]["flashable_package_enabled"] is False
+          assert contract["safety_gates"]["rom_build_enabled"] is False
+          assert contract["safety_gates"]["physical_device_boot_verified"] is False
+          required_contract_gates = {
+              "acquire-authorized-exact-stock-firmware-and-record-hashes",
+              "inspect-exact-partition-metadata-and-recovery-fstab",
+              "audit-installer-assertions-and-every-device-write",
+              "preserve-f2fs-inlinecrypt-sdp-keydata-and-keyrefuge",
+              "complete-independent-hardware-validation-and-recovery-plan",
+          }
+          assert required_contract_gates.issubset(set(contract["promotion_requirements"]))
+          print("Device profile, A31 scaffold and evidence-backed target contract validation passed.")
           PY
 
       - name: Validate pinned upstream sources and release gates
