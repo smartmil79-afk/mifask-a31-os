@@ -1,0 +1,43 @@
+name: Validate A31 project profile
+
+on:
+  push:
+    paths:
+      - "device/**"
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/profile-validation.yml"
+  pull_request:
+    paths:
+      - "device/**"
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/profile-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-profile:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate YAML profile
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+
+          profile = yaml.safe_load(Path("device/device-profile.yml").read_text())
+          assert profile["project"]["name"] == "MIFASK A31 OS"
+          assert profile["device"]["model"] == "SM-A315F"
+          assert profile["device"]["soc"] == "MediaTek MT6768"
+          assert profile["device"]["ram_gb"] == 4
+          assert profile["device"]["storage_gb"] == 128
+          assert profile["project"]["target_android"] == 16
+          assert profile["evidence"]["physical_device_boot_test_android16"] == "not_tested"
+          print("Profile validation passed. No ROM or flashable image was built.")
+          PY
