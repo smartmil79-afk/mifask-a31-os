@@ -28,6 +28,15 @@ evidence:
     dtbo_partition: dtbo
     stock_dtb_byte_identity_verified: false
     status: source-documented-awaiting-exact-image-verification
+  partition_layout:
+    source_documented: true
+    source_repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+    source_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
+    exact_device_map_verified: false
+    partition_sizes_and_offsets_verified: false
+    logical_partition_metadata_verified: false
+    slot_and_avb_chain_verified: false
+    status: candidate-name-inventory-only
   storage_and_crypto:
     userdata_filesystem: f2fs
     inline_crypt_required: true
@@ -53,6 +62,8 @@ integration:
   unica_a31_target_exists: false
   target_adapter_implemented: false
   installer_partition_map_reviewed: false
+  reference_installer_reuse_approved: false
+  exact_firmware_manifest_reviewed: false
   firmware_extraction_implemented: false
   dependency_license_inventory_complete: false
   ota_strategy_verified: false
@@ -70,6 +81,7 @@ promotion_requirements:
   - acquire-authorized-exact-stock-firmware-and-record-hashes
   - verify-installed-bootloader-and-firmware-identity
   - inspect-exact-partition-metadata-and-recovery-fstab
+  - verify-partition-sizes-offsets-logical-metadata-slots-and-avb-chain
   - verify-boot-header-dtb-dtbo-and-kernel-placement
   - audit-installer-assertions-and-every-device-write
   - verify-stock-vendor-abi-and-required-kernel-config
