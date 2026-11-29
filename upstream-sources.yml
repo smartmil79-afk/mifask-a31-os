@@ -1,0 +1,36 @@
+schema_version: 1
+assessment_date: "2026-11-29"
+sources:
+  - name: UN1CA Android 16 / One UI 8 build system
+    repository: https://github.com/salvogiangri/UN1CA
+    branch: sixteen
+    reviewed_commit: 0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439
+    role: rom-build-system
+    status: reviewed-read-only
+    license: GPL-3.0 project license; dependencies may differ
+  - name: MT6768 Galaxy A31 porting kit
+    repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+    branch: main
+    reviewed_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
+    role: device-specific-bringup-reference
+    status: reviewed-read-only
+  - name: Samsung Galaxy A31 kernel
+    repository: https://github.com/Mouhamad10/SM-A315F
+    branch: A315FXXS5DXB1
+    reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
+    role: stock-kernel-reference
+    status: reviewed-read-only
+device:
+  model: SM-A315F
+  soc: MT6768
+  vendor_baseline: A315FXXS5DXB1
+  android_vendor: 12
+  reference_kernel: 4.14.186
+  experimental_kernel_4_19: blocked-for-daily-release-pending-thermal-fix
+release_gates:
+  - device-specific-build-path-reviewed
+  - source-and-dependency-licenses-reviewed
+  - stock-vendor-and-partition-baseline-verified
+  - encryption-and-sdp-preservation-reviewed
+  - build-reproducibility-and-artifact-provenance
+  - physical-device-hardware-validation
