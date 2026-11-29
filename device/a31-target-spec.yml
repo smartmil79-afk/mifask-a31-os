@@ -1,0 +1,57 @@
+schema_version: 1
+device:
+  manufacturer: Samsung
+  model: SM-A315F
+  codename: a31
+  soc: MT6768
+  architecture: arm64
+
+rom_target:
+  android_version: 16
+  ui: One UI 8
+  upstream_build_system: https://github.com/salvogiangri/UN1CA
+  upstream_branch: sixteen
+  upstream_a31_target_present: false
+  integration_status: target-adapter-not-implemented
+
+vendor_baseline:
+  firmware_build: A315FXXS5DXB1
+  android_version: 12
+  vendor_partition_policy: preserve-stock-until-compatibility-is-proven
+  exact_vendor_image_in_project: false
+
+kernel_reference:
+  known_working_reference:
+    version: 4.14.186
+    source: https://github.com/Mouhamad10/SM-A315F
+    branch: A315FXXS5DXB1
+    purpose: compatibility-baseline-only
+  experimental_port:
+    version: 4.19
+    source: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+    status: blocked-for-daily-release
+    blocker: documented-thermal-sysrst-cooler-crash
+
+data_compatibility_requirements:
+  filesystem: F2FS
+  inline_crypt: required
+  samsung_sdp: required
+  sdp_partitions:
+    - keydata
+    - keyrefuge
+  status: source-documented-not-independently-tested-by-mifask
+
+required_validation_before_build:
+  - exact-stock-firmware-and-partition-layout
+  - dedicated-a31-target-configuration
+  - installer-assertions-and-partition-mapping-review
+  - device-tree-and-boot-image-layout-review
+  - firmware-extraction-and-redistribution-license-review
+  - kernel-vendor-abi-compatibility
+  - f2fs-inlinecrypt-and-sdp-preservation
+  - reproducible-build-and-artifact-provenance
+
+release_status:
+  rom_build_enabled: false
+  flashable_package_enabled: false
+  physical_device_boot_verified: false
