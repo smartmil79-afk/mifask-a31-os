@@ -27,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate device profile
+      - name: Validate device profile and A31 integration scaffold
         run: |
           python - <<'PY'
           import yaml
@@ -41,7 +41,18 @@ jobs:
           assert profile["device"]["storage_gb"] == 128
           assert profile["project"]["target_android"] == 16
           assert profile["evidence"]["physical_device_boot_test_android16"] == "not_tested"
-          print("Device profile validation passed.")
+
+          target = yaml.safe_load(Path("device/a31-target-spec.yml").read_text())
+          assert target["device"]["model"] == "SM-A315F"
+          assert target["device"]["soc"] == "MT6768"
+          assert target["vendor_baseline"]["firmware_build"] == "A315FXXS5DXB1"
+          assert target["rom_target"]["upstream_a31_target_present"] is False
+          assert target["rom_target"]["integration_status"] == "target-adapter-not-implemented"
+          assert target["release_status"]["rom_build_enabled"] is False
+          assert target["release_status"]["flashable_package_enabled"] is False
+          assert target["release_status"]["physical_device_boot_verified"] is False
+          assert Path("device/a31/README.md").is_file()
+          print("Device profile and non-flashing A31 scaffold validation passed.")
           PY
 
       - name: Validate pinned upstream sources and release gates
@@ -81,5 +92,5 @@ jobs:
           }
           assert required.issubset(set(gates))
           print(f"Validated {len(sources)} pinned upstream sources and {len(gates)} release gates.")
-          print("This is metadata validation only; it does not build or authorize flashing a ROM.")
+          print("Metadata validation only; no ROM is built and no flashing is authorized.")
           PY
