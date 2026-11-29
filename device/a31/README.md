@@ -8,6 +8,12 @@ UN1CA discovers supported devices by enumerating directories under `target/` and
 
 The A31 porting kit documents a separate One UI 8 bring-up against stock Android 12 vendor firmware. MIFASK must adapt and validate that work rather than assume the generic UN1CA device layout applies.
 
+## Machine-checked target contract
+
+[`target-contract.yml`](target-contract.yml) is the machine-readable source of the A31 integration contract. It separates source-documented facts from values that still require verification against the exact authorized firmware installed on the device. In particular, the boot header/page size and DTB/DTBO relationship are not treated as independently verified MIFASK facts.
+
+The profile-validation workflow checks that the A31 target remains disabled until firmware identity, partition metadata, installer writes, encryption/SDP, licensing, reproducibility, hardware validation and recovery planning have evidence. Passing this workflow validates the contract metadata only; it does not compile a kernel or ROM.
+
 ## Target contract
 
 | Area | Current evidence | MIFASK state |
