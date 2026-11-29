@@ -45,3 +45,8 @@ The profile-validation workflow checks that the A31 target remains disabled unti
 ## Exit criteria
 
 This scaffold can be promoted to a real UN1CA target only when every target-specific configuration value is backed by the exact A31 firmware or source evidence, the installer is audited, and a reproducible build completes. A successful source/metadata CI run does not satisfy those criteria.
+
+
+## Firmware and partition phase
+
+See [`docs/firmware-partition-audit.md`](../../docs/firmware-partition-audit.md) for the pinned reference-source partition inventory, installer audit, evidence gaps, and promotion gates. The listed partition names are not an exact-device map; no partition-writing or flashing implementation is enabled.
