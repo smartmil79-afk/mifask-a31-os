@@ -1,0 +1,40 @@
+project:
+  name: MIFASK A31 OS
+  target_android: 16
+  target_ui: One UI 8
+  release_goal: stable-daily-use
+  status: research-scaffold
+
+device:
+  manufacturer: Samsung
+  model: SM-A315F
+  codename: a31
+  soc: MediaTek MT6768
+  platform: Helio P65
+  ram_gb: 4
+  storage_gb: 128
+  architecture: arm64
+
+reported_stock_firmware:
+  one_ui: "4.1"
+  android: "12"
+  build: "SP1A.210812.016.A315FXXS5DXB1"
+  baseband: "A315FXXS5DXB1"
+  kernel: "4.14.186"
+  selinux: enforcing
+  vendor_baseline: "Android 12; exact partition image not independently acquired"
+
+engineering_constraints:
+  preserve_stock_vendor_until_compatibility_proven: true
+  preserve_data_encryption_compatibility: true
+  require_device_tree_review: true
+  require_modem_and_radio_validation: true
+  no_unverified_flashable_artifacts: true
+
+evidence:
+  user_software_screenshot: confirmed
+  ram_and_storage: user_reported
+  physical_device_boot_test_android16: not_tested
+  telephony_wifi_bluetooth_camera_fingerprint: not_tested
+  encrypted_data_mount: not_tested
+  thermal_stability: not_tested
