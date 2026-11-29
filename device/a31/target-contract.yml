@@ -1,0 +1,79 @@
+schema_version: 1
+target:
+  manufacturer: Samsung
+  model: SM-A315F
+  codename: a31
+  soc: MT6768
+  architecture: arm64
+  android_target: 16
+  ui_target: One UI 8
+
+evidence:
+  source_reference:
+    repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+    reviewed_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
+    status: source-documented-not-independently-verified
+  vendor_baseline:
+    build: A315FXXS5DXB1
+    android_version: 12
+    image_acquired: false
+    hash_recorded: false
+    status: reported-baseline-awaiting-exact-image-verification
+  boot_image:
+    header_version: 2
+    page_size_bytes: 2048
+    status: source-documented-awaiting-exact-image-verification
+  device_tree:
+    dtb_format: android-dt-table
+    dtbo_partition: dtbo
+    stock_dtb_byte_identity_verified: false
+    status: source-documented-awaiting-exact-image-verification
+  storage_and_crypto:
+    userdata_filesystem: f2fs
+    inline_crypt_required: true
+    samsung_sdp_required: true
+    sdp_partitions:
+      - keydata
+      - keyrefuge
+    independently_tested_by_mifask: false
+
+kernel:
+  compatibility_reference:
+    version: 4.14.186
+    repository: https://github.com/Mouhamad10/SM-A315F
+    branch: A315FXXS5DXB1
+    role: source-reference-only
+  experimental_port:
+    version: 4.19
+    status: blocked
+    blocker: documented-thermal-sysrst-cooler-crash
+    allowed_for_daily_release: false
+
+integration:
+  unica_a31_target_exists: false
+  target_adapter_implemented: false
+  installer_partition_map_reviewed: false
+  firmware_extraction_implemented: false
+  dependency_license_inventory_complete: false
+  ota_strategy_verified: false
+
+safety_gates:
+  proprietary_firmware_committed: false
+  automated_device_write_operations: false
+  automated_partition_formatting: false
+  automated_bootloader_changes: false
+  flashable_package_enabled: false
+  rom_build_enabled: false
+  physical_device_boot_verified: false
+
+promotion_requirements:
+  - acquire-authorized-exact-stock-firmware-and-record-hashes
+  - verify-installed-bootloader-and-firmware-identity
+  - inspect-exact-partition-metadata-and-recovery-fstab
+  - verify-boot-header-dtb-dtbo-and-kernel-placement
+  - audit-installer-assertions-and-every-device-write
+  - verify-stock-vendor-abi-and-required-kernel-config
+  - preserve-f2fs-inlinecrypt-sdp-keydata-and-keyrefuge
+  - complete-firmware-extraction-and-dependency-license-review
+  - establish-reproducible-build-and-artifact-provenance
+  - complete-independent-hardware-validation-and-recovery-plan
