@@ -15,9 +15,12 @@ Android 16 / One UI 8 research and compatibility project for Samsung Galaxy A31 
 - Target: Android 16 / One UI 8
 - Goal: stable daily-use experience
 
-## Upstream research
+## Upstream research and audit
 
-See [Android 16 upstream research and integration plan](docs/UPSTREAM-RESEARCH.md). A device-specific A31 One UI 8 development lead has been identified, but upstream claims still require source review and independent device validation.
+- [Android 16 upstream research and integration plan](docs/UPSTREAM-RESEARCH.md)
+- [Verified upstream audit — 7 December 2026](docs/UPSTREAM-AUDIT-2026-12-07.md)
+
+A device-specific A31 One UI 8 development lead has been identified. The upstream kit includes kernel-porting and diagnostic tools, but it is not a complete ROM builder. Its own guide says the principal Actions workflows are manually triggered, and a GSI packaging success does not prove that Android boots on the phone.
 
 ## Engineering constraints
 Android 12 vendor compatibility, F2FS, inline encryption, Samsung SDP, device-tree compatibility and hardware-specific drivers are critical. A successful source build is not evidence of a successful physical-device boot.
@@ -25,6 +28,7 @@ Android 12 vendor compatibility, F2FS, inline encryption, Samsung SDP, device-tr
 ## Layout
 - `device/device-profile.yml`: device facts and evidence status.
 - `docs/UPSTREAM-RESEARCH.md`: upstream research and integration plan.
+- `docs/UPSTREAM-AUDIT-2026-12-07.md`: verified upstream repository and workflow audit.
 - `docs/compatibility-gates.md`: validation and release gates.
 - `.github/workflows/profile-validation.yml`: safe metadata validation.
 
