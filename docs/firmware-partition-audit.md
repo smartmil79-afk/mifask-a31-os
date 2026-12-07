@@ -5,7 +5,7 @@
 **Phase:** firmware and partition reconnaissance  
 **Result:** source-level map captured; exact-device verification remains blocked  
 **Reference source:** `Mouhamad10/mt6768-a31-porting-kit`  
-**Pinned source commit:** `c328a413eb3548697ad992b91e7b446630c0c7f5`  
+**Pinned source commit:** `a888e4d0aea9d54e93e79c9132f1461596914f3c`  
 **Reviewed files:** `docs/01-device-facts.md`, `flashable/README.md`, `flashable/META-INF/com/google/android/update-binary`, `tools/patch_vendor_fstab.sh`
 
 This document is an engineering inventory, not an installation guide. The reference kit's findings are not proof that the user's installed firmware has the same layout.
