@@ -1,0 +1,56 @@
+name: Audit A31 stock-kernel crypto configuration
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/audit_a31_kernel_config.py"
+      - ".github/workflows/a31-kernel-config-audit.yml"
+      - "upstream-sources.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned A31 defconfig
+        env:
+          KIT_SHA: a888e4d0aea9d54e93e79c9132f1461596914f3c
+        run: |
+          set -euo pipefail
+          mkdir -p audit
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/Mouhamad10/mt6768-a31-porting-kit/${KIT_SHA}/configs/a31_defconfig" \
+            --output audit/a31_defconfig
+          printf '%s\n' "$KIT_SHA" > audit/source-commit.txt
+      - name: Check required data-compatibility symbols
+        run: |
+          python3 tools/audit_a31_kernel_config.py audit/a31_defconfig --json audit/kernel-config-audit.json
+      - name: Publish evidence summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("audit/kernel-config-audit.json")
+          if not report.exists():
+              raise SystemExit("No audit report was produced")
+          data = json.loads(report.read_text())
+          lines = ["## A31 kernel defconfig audit", "", f"Source commit: `{Path('audit/source-commit.txt').read_text().strip()}`", ""]
+          for item in data["checks"]:
+              lines.append(f"- {'PASS' if item['passed'] else 'FAIL'} `{item['symbol']}={item['value']}` — {item['description']}")
+          lines += ["", "**Scope:** static declarations only. This does not prove compilation, runtime encryption, vendor ABI compatibility, or device boot."]
+          Path("audit/summary.md").write_text("\n".join(lines) + "\n")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(Path("audit/summary.md").read_text())
+          PY
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a31-kernel-config-audit
+          path: audit/
+          if-no-files-found: warn
