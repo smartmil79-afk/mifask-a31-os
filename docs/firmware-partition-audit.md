@@ -3,7 +3,7 @@
 ## Status
 
 **Phase:** firmware and partition reconnaissance  
-**Result:** source-level map captured; exact-device verification remains blocked  
+**Result:** external stock firmware/Vendor provenance and extracted LP metadata report verified; local byte re-verification and live-device verification remain pending  
 **Reference source:** `Mouhamad10/mt6768-a31-porting-kit`  
 **Pinned source commit:** `a888e4d0aea9d54e93e79c9132f1461596914f3c`  
 **Reviewed files:** `docs/01-device-facts.md`, `flashable/README.md`, `flashable/META-INF/com/google/android/update-binary`, `tools/patch_vendor_fstab.sh`
@@ -16,13 +16,13 @@ This document is an engineering inventory, not an installation guide. The refere
 |---|---|---|
 | Device | Samsung SM-A315F, codename `a31` | Target identity recorded; physical identity not independently checked |
 | SoC | MediaTek MT6768 / Helio P65 | Source-documented |
-| Baseline firmware | `A315FXXS5DXB1`, Android 12 | Reported by source; exact image not acquired or hashed |
+| Baseline firmware | `A315FXXS5DXB1`, Android 12, CSC `A315FOJM5DXB1` | Upstream FUS discovery report and archive/AP hashes verified; proprietary archive not present in MIFASK workspace |
 | Boot image | Android boot header v2, 2048-byte page | Source-documented; exact image not parsed |
 | DTB | Android DT table inside boot image | Source-documented; exact image not parsed |
 | DTBO | Separate `dtbo` partition | Source-documented; exact image not parsed |
-| Vendor | Android 12, ext4 | Source-documented; exact image not inspected |
+| Vendor | Android 12, ext4, 793,567,232 bytes | Upstream extracted artifact ID 15864216682 and SHA-256 recorded; artifact bytes not yet independently re-hashed in MIFASK workspace |
 
-## Candidate partition inventory
+## External firmware artifact evidence (8 December 2026)\n\nUpstream Actions run [47381622264](https://github.com/Mouhamad10/mt6768-a31-porting-kit/actions/runs/47381622264) completed Samsung FUS discovery and Vendor extraction. Its discovery artifact (ID 15864461393) was downloaded and inspected. The separate Vendor artifact (ID 15864216682, 372,808,973 bytes) was listed as unexpired at the review time; it was not copied into this public repository.\n\n- Firmware ZIP SHA-256: `b607f00476451603ed4d761788e2de86c9c4ea264e9e111170b4b049955d2591`\n- AP package SHA-256: `d5df32f1a536e8cc6f525c4c2d74dab41ceee09216ae5a01012bd1e649305774`\n- Extracted Vendor SHA-256: `c0d3aabef74ae2d0562e172e721dbe7961a3227804b38bee81d3d931d20060e6`\n- Sparse super input SHA-256: `5d041ddb7313b76b4efd7c80642ed6a188f4ab4e2ae2c4359c04128b0017a68f`\n- Region/variant: ILP / SM-A315F.\n\nThe report lists logical system/vendor/product/odm sizes and 589,725,696 bytes remaining in the main LP group. These values are extracted-image evidence, not live-device geometry, active-slot evidence, or permission to resize partitions. The exact evidence and limitations are recorded in [EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md](EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md).\n\n## Candidate partition inventory
 
 The reference kit lists these names under `/dev/block/by-name/`:
 
@@ -73,8 +73,8 @@ The companion image tool copies and modifies a vendor image and changes filesyst
 
 - Candidate partition names: **documented from reference source**.
 - Exact installed-device partition map: **not verified**.
-- Exact stock firmware acquired and hashed by MIFASK: **no**.
+- External exact stock firmware/Vendor provenance and hashes: **verified from upstream discovery artifact**.\n- Proprietary firmware/Vendor bytes copied into MIFASK workspace: **no**; local re-hash and AP image inspection remain pending.
 - Installer or partition-write implementation: **not authorized / not implemented**.
 - Flashable ZIP, ROM build, or device boot validation: **disabled / not claimed**.
 
-The next engineering step is to inspect an authorized exact stock firmware package as data only, record its hashes and parse its manifest/images without writing anything to a handset.
+The next engineering step is to retrieve the still-available authorized upstream artifact into a controlled read-only workspace, re-hash it, and parse its AP manifest/images without writing anything to a handset.
