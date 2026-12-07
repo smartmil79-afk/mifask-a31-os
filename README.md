@@ -22,6 +22,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
 - [Android 16 upstream research](docs/UPSTREAM-RESEARCH.md)
 - [Verified upstream audit — 7 December 2026](docs/UPSTREAM-AUDIT-2026-12-07.md)
+- [Upstream A31 kernel build-pipeline audit — 7 December 2026](docs/UPSTREAM-BUILD-PIPELINE-AUDIT-2026-12-07.md)
 - [Compatibility and release gates](docs/compatibility-gates.md)
 
 ## Repository layout
