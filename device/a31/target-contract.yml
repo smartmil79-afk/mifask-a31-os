@@ -16,9 +16,17 @@ evidence:
   vendor_baseline:
     build: A315FXXS5DXB1
     android_version: 12
-    image_acquired: false
-    hash_recorded: false
-    status: reported-baseline-awaiting-exact-image-verification
+    upstream_firmware_provenance_verified: true
+    upstream_vendor_artifact_available_at_last_check: true
+    vendor_artifact_id: 15864216682
+    vendor_size_bytes: 372808973
+    extracted_vendor_size_bytes: 793567232
+    extracted_vendor_sha256: c0d3aabef74ae2d0562e172e721dbe7961a3227804b38bee81d3d931d20060e6
+    firmware_discovery_artifact_id: 15864461393
+    firmware_zip_sha256: b607f00476451603ed4d761788e2de86c9c4ea264e9e111170b4b049955d2591
+    ap_package_sha256: d5df32f1a536e8cc6f525c4c2d74dab41ceee09216ae5a01012bd1e649305774
+    image_in_mifask_workspace: false
+    status: upstream-artifact-provenance-verified-local-byte-reverification-pending
   boot_image:
     header_version: 2
     page_size_bytes: 2048
@@ -34,7 +42,8 @@ evidence:
     source_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     exact_device_map_verified: false
     partition_sizes_and_offsets_verified: false
-    logical_partition_metadata_verified: false
+    logical_partition_metadata_from_external_report: true
+    logical_partition_metadata_verified_on_device: false
     slot_and_avb_chain_verified: false
     status: candidate-name-inventory-only
   storage_and_crypto:
@@ -78,7 +87,7 @@ safety_gates:
   physical_device_boot_verified: false
 
 promotion_requirements:
-  - acquire-authorized-exact-stock-firmware-and-record-hashes
+  - retrieve-authorized-external-stock-firmware-artifact-and-reverify-hashes-in-controlled-workspace
   - verify-installed-bootloader-and-firmware-identity
   - inspect-exact-partition-metadata-and-recovery-fstab
   - verify-partition-sizes-offsets-logical-metadata-slots-and-avb-chain
