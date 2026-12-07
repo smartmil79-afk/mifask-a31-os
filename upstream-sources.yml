@@ -17,14 +17,16 @@ sources:
     branch: sixteen
     reviewed_commit: 0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439
     role: rom-build-system
-    status: branch-head-verified-source-review-required
+    status: blocked-no-a31-target-config-verified
     license: GPL-3.0 project license; dependencies may differ
+    notes: Generic Samsung ROM build system; public supported-device list omits SM-A315F; expected target/a31 files not found in reviewed fork branch.
   - name: MT6768 Galaxy A31 porting kit
     repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
     branch: main
     reviewed_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     role: device-specific-bringup-reference
     status: branch-head-verified-tooling-audited-not-rom-builder
+    notes: Documents A31 kernel, GSI packaging and diagnostics; does not supply a complete One UI ROM build.
   - name: Samsung Galaxy A31 kernel
     repository: https://github.com/Mouhamad10/SM-A315F
     branch: A315FXXS5DXB1
