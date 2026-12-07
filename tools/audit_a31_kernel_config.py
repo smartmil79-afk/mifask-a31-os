@@ -23,30 +23,32 @@ OPTIONAL = {
     "CONFIG_EROFS_FS": "EROFS filesystem",
 }
 
-def parse_config(path: Path) -> dict[str, str]:
+def parse_config(path: Path) -> tuple[dict[str, str], int]:
     values: dict[str, str] = {}
+    duplicate_declarations = 0
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         match = re.fullmatch(r"(CONFIG_[A-Z0-9_]+)=(.*)", line)
         if match:
             key, value = match.groups()
             if key in values:
-                raise ValueError(f"duplicate declaration for {key} at line {number}")
+                duplicate_declarations += 1
+            # Kconfig-generated files can repeat symbols; use the last declaration.
             values[key] = value
             continue
         unset = re.fullmatch(r"# (CONFIG_[A-Z0-9_]+) is not set", line)
         if unset:
             key = unset.group(1)
             if key in values:
-                raise ValueError(f"conflicting declaration for {key} at line {number}")
+                duplicate_declarations += 1
             values[key] = "n"
-    return values
+    return values, duplicate_declarations
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("config", type=Path)
     parser.add_argument("--json", type=Path, required=True)
     args = parser.parse_args()
-    values = parse_config(args.config)
+    values, duplicate_declarations = parse_config(args.config)
     checks = []
     for group, entries in (("required", REQUIRED), ("optional", OPTIONAL)):
         for symbol, description in entries.items():
@@ -59,6 +61,7 @@ def main() -> int:
         "scope": "static defconfig declaration audit only",
         "config": str(args.config),
         "checks": checks,
+        "duplicate_declarations_last_value_used": duplicate_declarations,
         "required_passed": all(x["passed"] for x in checks if x["group"] == "required"),
         "runtime_crypto_verified": False,
         "kernel_compiled": False,
@@ -67,6 +70,7 @@ def main() -> int:
     args.json.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     for item in checks:
         print(f"{'PASS' if item['passed'] else 'FAIL'} {item['symbol']}={item['value']} ({item['description']})")
+    print(f"Repeated declarations: {duplicate_declarations} (last value used)")
     print("Scope: static config only; no build, runtime, or device claim.")
     return 0 if result["required_passed"] else 1
 
