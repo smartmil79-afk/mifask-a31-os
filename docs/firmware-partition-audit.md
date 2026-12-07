@@ -22,7 +22,19 @@ This document is an engineering inventory, not an installation guide. The refere
 | DTBO | Separate `dtbo` partition | Source-documented; exact image not parsed |
 | Vendor | Android 12, ext4, 793,567,232 bytes | Upstream extracted artifact ID 15864216682 and SHA-256 recorded; artifact bytes not yet independently re-hashed in MIFASK workspace |
 
-## External firmware artifact evidence (8 December 2026)\n\nUpstream Actions run [47381622264](https://github.com/Mouhamad10/mt6768-a31-porting-kit/actions/runs/47381622264) completed Samsung FUS discovery and Vendor extraction. Its discovery artifact (ID 15864461393) was downloaded and inspected. The separate Vendor artifact (ID 15864216682, 372,808,973 bytes) was listed as unexpired at the review time; it was not copied into this public repository.\n\n- Firmware ZIP SHA-256: `b607f00476451603ed4d761788e2de86c9c4ea264e9e111170b4b049955d2591`\n- AP package SHA-256: `d5df32f1a536e8cc6f525c4c2d74dab41ceee09216ae5a01012bd1e649305774`\n- Extracted Vendor SHA-256: `c0d3aabef74ae2d0562e172e721dbe7961a3227804b38bee81d3d931d20060e6`\n- Sparse super input SHA-256: `5d041ddb7313b76b4efd7c80642ed6a188f4ab4e2ae2c4359c04128b0017a68f`\n- Region/variant: ILP / SM-A315F.\n\nThe report lists logical system/vendor/product/odm sizes and 589,725,696 bytes remaining in the main LP group. These values are extracted-image evidence, not live-device geometry, active-slot evidence, or permission to resize partitions. The exact evidence and limitations are recorded in [EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md](EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md).\n\n## Candidate partition inventory
+## External firmware artifact evidence (8 December 2026)
+
+Upstream Actions run [47381622264](https://github.com/Mouhamad10/mt6768-a31-porting-kit/actions/runs/47381622264) completed Samsung FUS discovery and Vendor extraction. Its discovery artifact (ID 15864461393) was downloaded and inspected. The separate Vendor artifact (ID 15864216682, 372,808,973 bytes) was listed as unexpired at the review time; it was not copied into this public repository.
+
+- Firmware ZIP SHA-256: `b607f00476451603ed4d761788e2de86c9c4ea264e9e111170b4b049955d2591`
+- AP package SHA-256: `d5df32f1a536e8cc6f525c4c2d74dab41ceee09216ae5a01012bd1e649305774`
+- Extracted Vendor SHA-256: `c0d3aabef74ae2d0562e172e721dbe7961a3227804b38bee81d3d931d20060e6`
+- Sparse super input SHA-256: `5d041ddb7313b76b4efd7c80642ed6a188f4ab4e2ae2c4359c04128b0017a68f`
+- Region/variant: ILP / SM-A315F.
+
+The report lists logical system/vendor/product/odm sizes and 589,725,696 bytes remaining in the main LP group. These values are extracted-image evidence, not live-device geometry, active-slot evidence, or permission to resize partitions. The exact evidence and limitations are recorded in [EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md](EXTERNAL-FIRMWARE-ARTIFACT-EVIDENCE-2026-12-08.md).
+
+## Candidate partition inventory
 
 The reference kit lists these names under `/dev/block/by-name/`:
 
@@ -73,7 +85,8 @@ The companion image tool copies and modifies a vendor image and changes filesyst
 
 - Candidate partition names: **documented from reference source**.
 - Exact installed-device partition map: **not verified**.
-- External exact stock firmware/Vendor provenance and hashes: **verified from upstream discovery artifact**.\n- Proprietary firmware/Vendor bytes copied into MIFASK workspace: **no**; local re-hash and AP image inspection remain pending.
+- External exact stock firmware/Vendor provenance and hashes: **verified from upstream discovery artifact**.
+- Proprietary firmware/Vendor bytes copied into MIFASK workspace: **no**; local re-hash and AP image inspection remain pending.
 - Installer or partition-write implementation: **not authorized / not implemented**.
 - Flashable ZIP, ROM build, or device boot validation: **disabled / not claimed**.
 
