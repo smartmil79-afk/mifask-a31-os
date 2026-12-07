@@ -11,7 +11,7 @@ target:
 evidence:
   source_reference:
     repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-    reviewed_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
+    reviewed_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     status: source-documented-not-independently-verified
   vendor_baseline:
     build: A315FXXS5DXB1
@@ -31,7 +31,7 @@ evidence:
   partition_layout:
     source_documented: true
     source_repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-    source_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
+    source_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     exact_device_map_verified: false
     partition_sizes_and_offsets_verified: false
     logical_partition_metadata_verified: false
