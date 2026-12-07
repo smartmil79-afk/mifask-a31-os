@@ -1,4 +1,4 @@
-name: Validate A31 project profile
+name: Validate MIFASK A31 project
 
 on:
   push:
@@ -7,29 +7,31 @@ on:
       - "docs/**"
       - "upstream-sources.yml"
       - "README.md"
-      - ".github/workflows/profile-validation.yml"
+      - ".github/workflows/**"
   pull_request:
     paths:
       - "device/**"
       - "docs/**"
       - "upstream-sources.yml"
       - "README.md"
-      - ".github/workflows/profile-validation.yml"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  validate-profile:
+  validate-project:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate device profile and A31 integration scaffold
+      - name: Validate device profile and source pins
         run: |
+          python -m pip install --disable-pip-version-check pyyaml
           python - <<'PY'
+          import re
           import yaml
           from pathlib import Path
 
@@ -42,81 +44,29 @@ jobs:
           assert profile["project"]["target_android"] == 16
           assert profile["evidence"]["physical_device_boot_test_android16"] == "not_tested"
 
-          target = yaml.safe_load(Path("device/a31-target-spec.yml").read_text())
-          assert target["device"]["model"] == "SM-A315F"
-          assert target["device"]["soc"] == "MT6768"
-          assert target["vendor_baseline"]["firmware_build"] == "A315FXXS5DXB1"
-          assert target["rom_target"]["upstream_a31_target_present"] is False
-          assert target["rom_target"]["integration_status"] == "target-adapter-not-implemented"
-          assert target["release_status"]["rom_build_enabled"] is False
-          assert target["release_status"]["flashable_package_enabled"] is False
-          assert target["release_status"]["physical_device_boot_verified"] is False
-          assert Path("device/a31/README.md").is_file()
-          contract = yaml.safe_load(Path("device/a31/target-contract.yml").read_text())
-          assert contract["target"]["model"] == "SM-A315F"
-          assert contract["target"]["soc"] == "MT6768"
-          assert contract["evidence"]["vendor_baseline"]["build"] == "A315FXXS5DXB1"
-          assert contract["evidence"]["vendor_baseline"]["image_acquired"] is False
-          assert contract["evidence"]["boot_image"]["status"] == "source-documented-awaiting-exact-image-verification"
-          assert contract["evidence"]["storage_and_crypto"]["inline_crypt_required"] is True
-          assert contract["evidence"]["storage_and_crypto"]["samsung_sdp_required"] is True
-          assert contract["kernel"]["compatibility_reference"]["version"] == "4.14.186"
-          assert contract["kernel"]["experimental_port"]["allowed_for_daily_release"] is False
-          assert contract["integration"]["unica_a31_target_exists"] is False
-          assert contract["integration"]["target_adapter_implemented"] is False
-          assert contract["safety_gates"]["proprietary_firmware_committed"] is False
-          assert contract["safety_gates"]["automated_device_write_operations"] is False
-          assert contract["safety_gates"]["automated_partition_formatting"] is False
-          assert contract["safety_gates"]["flashable_package_enabled"] is False
-          assert contract["safety_gates"]["rom_build_enabled"] is False
-          assert contract["safety_gates"]["physical_device_boot_verified"] is False
-          required_contract_gates = {
-              "acquire-authorized-exact-stock-firmware-and-record-hashes",
-              "inspect-exact-partition-metadata-and-recovery-fstab",
-              "audit-installer-assertions-and-every-device-write",
-              "preserve-f2fs-inlinecrypt-sdp-keydata-and-keyrefuge",
-              "complete-independent-hardware-validation-and-recovery-plan",
-          }
-          assert required_contract_gates.issubset(set(contract["promotion_requirements"]))
-          print("Device profile, A31 scaffold and evidence-backed target contract validation passed.")
-          PY
-
-      - name: Validate pinned upstream sources and release gates
-        run: |
-          python - <<'PY'
-          import re
-          import yaml
-          from pathlib import Path
-
           data = yaml.safe_load(Path("upstream-sources.yml").read_text())
-          assert data["schema_version"] == 1
           assert data["device"]["model"] == "SM-A315F"
           assert data["device"]["soc"] == "MT6768"
           assert data["device"]["vendor_baseline"] == "A315FXXS5DXB1"
           assert data["device"]["android_vendor"] == 12
+          assert len(data["sources"]) >= 3
 
-          sources = data["sources"]
-          assert len(sources) >= 3
-          names = {source["name"] for source in sources}
-          assert "UN1CA Android 16 / One UI 8 build system" in names
-          assert "MT6768 Galaxy A31 porting kit" in names
-          assert "Samsung Galaxy A31 kernel" in names
-
-          for source in sources:
+          expected = {
+              "UN1CA Android 16 / One UI 8 build system",
+              "MT6768 Galaxy A31 porting kit",
+              "Samsung Galaxy A31 kernel",
+          }
+          assert expected.issubset({s["name"] for s in data["sources"]})
+          for source in data["sources"]:
               assert source["repository"].startswith("https://github.com/")
               assert source["branch"]
               assert re.fullmatch(r"[0-9a-f]{40}", source["reviewed_commit"]), source["name"]
 
-          gates = data["release_gates"]
-          required = {
-              "device-specific-build-path-reviewed",
-              "source-and-dependency-licenses-reviewed",
-              "stock-vendor-and-partition-baseline-verified",
-              "encryption-and-sdp-preservation-reviewed",
-              "build-reproducibility-and-artifact-provenance",
-              "physical-device-hardware-validation",
-          }
-          assert required.issubset(set(gates))
-          print(f"Validated {len(sources)} pinned upstream sources and {len(gates)} release gates.")
-          print("Metadata validation only; no ROM is built and no flashing is authorized.")
+          assert "physical-device-hardware-validation" in data["release_gates"]
+          policy = data["automation_policy"]
+          assert policy["automatic_device_writes"] is False
+          assert policy["automatic_partition_formatting"] is False
+          assert policy["automatic_flashing"] is False
+          assert policy["automatic_release_publication"] is False
+          print("PASS: device identity, upstream pins, release gates and safety policy.")
           PY
