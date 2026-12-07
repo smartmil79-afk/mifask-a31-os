@@ -1,32 +1,37 @@
 schema_version: 1
-assessment_date: "2026-11-29"
-sources:
-  - name: UN1CA Android 16 / One UI 8 build system
-    repository: https://github.com/salvogiangri/UN1CA
-    branch: sixteen
-    reviewed_commit: 0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439
-    role: rom-build-system
-    status: reviewed-read-only
-    license: GPL-3.0 project license; dependencies may differ
-  - name: MT6768 Galaxy A31 porting kit
-    repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-    branch: main
-    reviewed_commit: c328a413eb3548697ad992b91e7b446630c0c7f5
-    role: device-specific-bringup-reference
-    status: reviewed-read-only
-  - name: Samsung Galaxy A31 kernel
-    repository: https://github.com/Mouhamad10/SM-A315F
-    branch: A315FXXS5DXB1
-    reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
-    role: stock-kernel-reference
-    status: reviewed-read-only
+assessment_date: "2026-12-07"
+
 device:
+  manufacturer: Samsung
   model: SM-A315F
+  codename: a31
   soc: MT6768
   vendor_baseline: A315FXXS5DXB1
   android_vendor: 12
   reference_kernel: 4.14.186
   experimental_kernel_4_19: blocked-for-daily-release-pending-thermal-fix
+
+sources:
+  - name: UN1CA Android 16 / One UI 8 build system
+    repository: https://github.com/Mouhamad10/UN1CA
+    branch: sixteen
+    reviewed_commit: 0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439
+    role: rom-build-system
+    status: branch-head-verified-source-review-required
+    license: GPL-3.0 project license; dependencies may differ
+  - name: MT6768 Galaxy A31 porting kit
+    repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+    branch: main
+    reviewed_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
+    role: device-specific-bringup-reference
+    status: branch-head-verified-tooling-audited-not-rom-builder
+  - name: Samsung Galaxy A31 kernel
+    repository: https://github.com/Mouhamad10/SM-A315F
+    branch: A315FXXS5DXB1
+    reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
+    role: stock-kernel-reference
+    status: branch-head-verified-source-review-required
+
 release_gates:
   - device-specific-build-path-reviewed
   - source-and-dependency-licenses-reviewed
@@ -34,3 +39,12 @@ release_gates:
   - encryption-and-sdp-preservation-reviewed
   - build-reproducibility-and-artifact-provenance
   - physical-device-hardware-validation
+
+automation_policy:
+  automatic_source_tracking: true
+  automatic_metadata_validation: true
+  automatic_builds_only_after_build_recipe_review: true
+  automatic_device_writes: false
+  automatic_partition_formatting: false
+  automatic_flashing: false
+  automatic_release_publication: false
