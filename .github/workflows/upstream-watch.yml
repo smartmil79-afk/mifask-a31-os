@@ -38,7 +38,7 @@ jobs:
           changed = []
           failures = []
           for source in config["sources"]:
-              match = re.fullmatch(r"https://github\\.com/([^/]+)/([^/]+)", source["repository"].rstrip("/"))
+              match = re.fullmatch(r"https://github\.com/([^/]+)/([^/]+)", source["repository"].rstrip("/"))
               if not match:
                   failures.append(f'{source["name"]}: invalid repository URL')
                   continue
@@ -70,7 +70,7 @@ jobs:
               summary += ["", "### Lookup errors", ""]
               summary += [f"- {item}" for item in failures]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as handle:
-              handle.write("\\n".join(summary) + "\\n")
+              handle.write("\n".join(summary) + "\n")
           if failures:
               raise SystemExit("One or more upstream lookups failed; see job summary.")
           PY
