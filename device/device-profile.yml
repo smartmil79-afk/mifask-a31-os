@@ -20,8 +20,11 @@ reported_stock_firmware:
   android: "12"
   build: "SP1A.210812.016.A315FXXS5DXB1"
   baseband: "A315FXXS5DXB1"
-  kernel: "4.14.186"
+  kernel: "4.14.186-25681560"
   selinux: enforcing
+  service_provider_software_version: "SAOMC_SM-A315F_OJM_ECT_12_0001 ECT/ECT,ECT/ECT"
+  firmware_multi_csc: "OJM"
+  active_csc: "ECT"
   vendor_baseline: "Android 12; exact partition image not independently acquired"
 
 engineering_constraints:
