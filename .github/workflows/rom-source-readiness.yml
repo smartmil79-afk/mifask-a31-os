@@ -1,0 +1,82 @@
+name: A31 ROM source readiness
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "upstream-sources.yml"
+      - "docs/ROM-INTEGRATION-READINESS.md"
+      - ".github/workflows/rom-source-readiness.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-upstream:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout MIFASK project
+        uses: actions/checkout@v4
+
+      - name: Inspect UN1CA A31 target and A31 bring-up kit
+        id: inspect
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          git clone --filter=blob:none --no-checkout https://github.com/Mouhamad10/UN1CA.git upstream-unica
+          git -C upstream-unica fetch origin sixteen --depth=1
+          UNICA_SHA="$(git -C upstream-unica rev-parse FETCH_HEAD)"
+          git -C upstream-unica checkout --detach "$UNICA_SHA"
+          git clone --filter=blob:none --no-checkout https://github.com/Mouhamad10/mt6768-a31-porting-kit.git upstream-a31-kit
+          git -C upstream-a31-kit fetch origin main --depth=1
+          KIT_SHA="$(git -C upstream-a31-kit rev-parse FETCH_HEAD)"
+          git -C upstream-a31-kit checkout --detach "$KIT_SHA"
+
+          TARGET_FILES="$(git -C upstream-unica ls-tree -r --name-only "$UNICA_SHA" -- target/a31 || true)"
+          if [[ -n "$TARGET_FILES" ]]; then
+            TARGET_STATUS="PRESENT"
+          else
+            TARGET_STATUS="MISSING"
+          fi
+
+          {
+            echo "# A31 ROM source readiness"
+            echo
+            echo "- UN1CA branch: sixteen"
+            echo "- UN1CA commit: $UNICA_SHA"
+            echo "- A31 porting-kit branch: main"
+            echo "- A31 kit commit: $KIT_SHA"
+            echo "- UN1CA target/a31 files: **$TARGET_STATUS**"
+            echo
+            if [[ "$TARGET_STATUS" == "PRESENT" ]]; then
+              echo "A target directory exists. This is only a presence check; device configuration, firmware mapping, proprietary dependencies, build reproducibility and hardware compatibility still require review."
+              printf '%s\n' "$TARGET_FILES" | head -80
+            else
+              echo "## BLOCKED"
+              echo "No target/a31 files were found in the inspected UN1CA commit. Do not run a generic One UI build or label any output as an A31 ROM."
+              echo "The missing device target must be implemented and reviewed before a ROM build workflow is enabled."
+            fi
+          } | tee reports/readiness.md
+
+          {
+            echo "## A31 source readiness"
+            cat reports/readiness.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "target_status=$TARGET_STATUS" >> "$GITHUB_OUTPUT"
+          echo "unica_sha=$UNICA_SHA" >> "$GITHUB_OUTPUT"
+          echo "kit_sha=$KIT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Upload source-readiness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: a31-rom-source-readiness
+          path: reports/readiness.md
+          if-no-files-found: error
+
+      - name: Enforce target readiness gate
+        if: steps.inspect.outputs.target_status != 'PRESENT'
+        run: |
+          echo "::error::UN1CA has no target/a31 configuration in the inspected commit. ROM build is blocked."
+          exit 1
