@@ -32,6 +32,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - [Additional A31 kernel candidate review — 8 December 2026](docs/ADDITIONAL-A31-KERNEL-CANDIDATE-REVIEW-2026-12-08.md)
 - [Stock A31 defconfig SELinux security finding — 8 December 2026](docs/A31-STOCK-DEFCONFIG-SELINUX-FINDING-2026-12-08.md)
 - [SELinux development-mode and production-enforcement audit — 8 December 2026](docs/A31-SELINUX-DEVELOP-ENFORCEMENT-AUDIT-2026-12-08.md)
+- [Engineering run 14 — inline encryption and F2FS encryption audit coverage — 8 December 2026](docs/ENGINEERING-RUN-14-2026-12-08.md)
 - [Compatibility and release gates](docs/compatibility-gates.md)
 
 ## Repository layout
