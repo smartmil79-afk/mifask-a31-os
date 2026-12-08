@@ -1,5 +1,5 @@
 schema_version: 1
-assessment_date: "2026-12-07"
+assessment_date: "2026-12-08"
 
 device:
   manufacturer: Samsung
@@ -32,7 +32,7 @@ sources:
     branch: A315FXXS5DXB1
     reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
     role: stock-kernel-reference
-    status: branch-head-verified-source-review-required
+    status: branch-head-verified-stock-build-not-demonstrated
 
 release_gates:
   - device-specific-build-path-reviewed
@@ -50,3 +50,7 @@ automation_policy:
   automatic_partition_formatting: false
   automatic_flashing: false
   automatic_release_publication: false
+# Latest review note (2026-12-08)
+# The A31 kernel branch remains pinned at 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5.
+# Its workflow history includes failed experimental BPF build runs; these are not
+# evidence of a clean stock 4.14.186 build. No MIFASK kernel or ROM build is claimed.
