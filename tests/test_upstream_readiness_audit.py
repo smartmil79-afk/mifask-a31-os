@@ -39,6 +39,16 @@ class ReviewedPinTests(unittest.TestCase):
                     M.reviewed_pins(text),
                 )
 
+    def test_accepts_full_observed_sha(self):
+        value = "a" * 40
+        self.assertEqual(M.validate_observed_sha(value, "UN1CA"), value)
+
+    def test_rejects_abbreviated_or_malformed_observed_sha(self):
+        for value in ("a" * 7, "g" * 40, "A" * 40, "a" * 41):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    M.validate_observed_sha(value, "UN1CA")
+
     def test_missing_known_source_is_not_silently_filled(self):
         text = """sources:
   - name: UN1CA Android 16 / One UI 8 build system
