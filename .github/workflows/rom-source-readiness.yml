@@ -45,6 +45,11 @@ jobs:
           TREE_SHA="$(git -C upstream-a31-tree rev-parse FETCH_HEAD)"
           git -C upstream-a31-tree checkout --detach "$TREE_SHA"
 
+          git clone --filter=blob:none --no-checkout https://github.com/Mouhamad10/SM-A315F.git upstream-a31-kernel
+          git -C upstream-a31-kernel fetch origin A315FXXS5DXB1 --depth=1
+          KERNEL_SHA="$(git -C upstream-a31-kernel rev-parse FETCH_HEAD)"
+          git -C upstream-a31-kernel checkout --detach "$KERNEL_SHA"
+
           TARGET_FILES="$(git -C upstream-unica ls-tree -r --name-only "$UNICA_SHA" -- target/a31 || true)"
           if [[ -n "$TARGET_FILES" ]]; then TARGET_STATUS="PRESENT"; else TARGET_STATUS="MISSING"; fi
 
@@ -64,6 +69,8 @@ jobs:
             echo "- A31 kit commit: $KIT_SHA"
             echo "- Historical A31 Android tree branch: thirteen"
             echo "- Historical A31 Android tree commit: $TREE_SHA"
+            echo "- Stock SM-A315F kernel branch: A315FXXS5DXB1"
+            echo "- Stock SM-A315F kernel commit: $KERNEL_SHA"
             echo "- Historical tree structural checks: **PASS**"
             echo "- UN1CA target/a31 files: **$TARGET_STATUS**"
             echo
@@ -88,6 +95,7 @@ jobs:
           echo "unica_sha=$UNICA_SHA" >> "$GITHUB_OUTPUT"
           echo "kit_sha=$KIT_SHA" >> "$GITHUB_OUTPUT"
           echo "tree_sha=$TREE_SHA" >> "$GITHUB_OUTPUT"
+          echo "kernel_sha=$KERNEL_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Compare observed upstream heads with reviewed manifest pins
         shell: bash
@@ -97,7 +105,8 @@ jobs:
             --report reports/readiness.md \
             --unica-sha "${{ steps.inspect.outputs.unica_sha }}" \
             --kit-sha "${{ steps.inspect.outputs.kit_sha }}" \
-            --tree-sha "${{ steps.inspect.outputs.tree_sha }}"
+            --tree-sha "${{ steps.inspect.outputs.tree_sha }}" \\
+            --kernel-sha "${{ steps.inspect.outputs.kernel_sha }}"
           cat reports/readiness.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload source-readiness report
