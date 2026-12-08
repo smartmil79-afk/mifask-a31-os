@@ -69,9 +69,8 @@ jobs:
           assert policy["automatic_flashing"] is False
           assert policy["automatic_release_publication"] is False
           print("PASS: device identity, upstream pins, release gates and safety policy.")
+          PY
 
       - name: Validate A31 target contract and firmware evidence boundaries
         run: |
           python tools/validate_a31_contract.py
-
-          PY
