@@ -58,6 +58,17 @@ class ReviewedPinTests(unittest.TestCase):
         self.assertEqual(len(pins), 1)
         self.assertNotIn("MT6768 Galaxy A31 porting kit", pins)
         self.assertNotIn("Historical Galaxy A31 LineageOS device tree", pins)
+        self.assertNotIn("Samsung Galaxy A31 kernel", pins)
+
+    def test_extracts_stock_kernel_pin(self):
+        text = """sources:
+  - name: Samsung Galaxy A31 kernel
+    reviewed_commit: 3123456789abcdef0123456789abcdef01234567
+"""
+        self.assertEqual(
+            M.reviewed_pins(text)["Samsung Galaxy A31 kernel"],
+            "3123456789abcdef0123456789abcdef01234567",
+        )
 
 
 if __name__ == "__main__":
