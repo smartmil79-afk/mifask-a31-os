@@ -34,3 +34,20 @@
 - Reproduce the unmodified stock kernel build with a digest-pinned toolchain and exact a31_defconfig.
 - Continue static AP firmware and target-adapter research without importing proprietary blobs into the public repository.
 - Keep flashing, partition writes, bootloader changes, and release publication disabled.
+
+
+## Follow-on provenance work (18:06 WAT)
+
+Added `tools/audit_upstream_readiness.py` and `tests/test_upstream_readiness_audit.py`. The source-readiness workflow now compares the observed branch heads against the immutable `reviewed_commit` values in `upstream-sources.yml`, and appends an informational drift table to the uploaded report. Drift never rewrites a pin or authorizes a build.
+
+The parser was exercised locally: it extracted all three expected source pins, ignored unrelated source entries, and all three observed heads matched the reviewed pins:
+
+- UN1CA `sixteen`: `0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439`
+- MT6768 porting kit `main`: `7de4b276072cc44261bd154a9daf788084013523`
+- Historical A31 tree `thirteen`: `d6b9aefcc5799a78c5f25704663eb48fbb80411a`
+
+The stock kernel branch remains at `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`. MIFASK has no open issues or PRs. The MT6768 kit currently has open PRs #18, #17, #14, #13 and #12; none establishes a complete One UI A31 ROM target.
+
+The historical proprietary list was re-read at the pinned tree commit and its header confirms A315FXXU1DVG8, not MIFASK's recorded A315FXXS5DXB1. The kernel workflow was also re-read and remains unsuitable as a stock reproducible recipe: experimental patches are enabled by default, failed patches may be skipped, compiler archive digest is not pinned, defconfig fallback can select unrelated config, and output is kernel-only AnyKernel packaging with device checking disabled.
+
+The GitHub Actions connector returned no run for the latest workflow commit at inspection time. No fresh Actions pass is claimed. No kernel or ROM build was started; no proprietary firmware was committed; all device-write and release gates remain closed.
