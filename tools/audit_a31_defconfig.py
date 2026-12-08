@@ -36,6 +36,8 @@ def audit(text):
     for key in UNSAFE:
         if cfg.get(key) in ("y", "m"):
             findings.append(("BLOCKER", f"unsafe setting enabled: {key}={cfg[key]}"))
+    if cfg.get("CONFIG_SECURITY_SELINUX_DEVELOP") == "y":
+        findings.append(("REVIEW", "CONFIG_SECURITY_SELINUX_DEVELOP permits permissive mode unless enforcing=1 is supplied; verify the production build-time CONFIG_ALWAYS_ENFORCE path and runtime state"))
     if cfg.get("CONFIG_SECURITY_SELINUX") == "y":
         default = cfg.get("CONFIG_DEFAULT_SECURITY")
         if default != '"selinux"':
