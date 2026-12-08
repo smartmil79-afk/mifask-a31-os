@@ -14,5 +14,5 @@ class ReviewedPinTests(unittest.TestCase):
 """
         self.assertEqual(len(M.reviewed_pins(text)), 3)
     def test_ignores_unrelated_sources(self):
-        self.assertEqual(M.reviewed_pins("sources:\\n  - name: Other\\n    reviewed_commit: 0123456789abcdef0123456789abcdef01234567"), {})
+        self.assertEqual(M.reviewed_pins("sources:\n  - name: Other\n    reviewed_commit: 0123456789abcdef0123456789abcdef01234567"), {})
 if __name__ == "__main__": unittest.main()
