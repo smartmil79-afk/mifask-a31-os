@@ -32,7 +32,8 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - device/device-profile.yml: device facts and evidence status.
 - upstream-sources.yml: pinned source references and integration status.
 - docs/: research, audits, compatibility gates and integration decisions.
-- .github/workflows/profile-validation.yml: metadata validation.
+- .github/workflows/profile-validation.yml: metadata and target-contract validation.
+- tools/validate_a31_contract.py: fail-closed consistency checks for firmware, partition, encryption and release-gate claims.
 - .github/workflows/rom-source-readiness.yml: checks for an upstream A31 target directory and blocks generic builds if absent.
 
 ## Safety and release policy
