@@ -53,6 +53,8 @@ CONFIG_F2FS_FS=y
         messages = " ".join(item[1] for item in findings)
         self.assertIn("CONFIG_SDP", messages)
         self.assertIn("CONFIG_CRYPTO_XTS", messages)
+        self.assertIn("CONFIG_BLK_INLINE_ENCRYPTION", messages)
+        self.assertIn("CONFIG_F2FS_FS_ENCRYPTION", messages)
 
     def test_selinux_default_must_be_explicit(self):
         config = """
