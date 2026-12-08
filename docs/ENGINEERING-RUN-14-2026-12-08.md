@@ -51,3 +51,17 @@ The source-readiness workflow currently fetches the named upstream branch heads 
 - No physical-device test of Android 16, SELinux enforcement, Samsung SDP, F2FS encryption, or encrypted-data preservation.
 
 No firmware, proprietary blobs, secrets, or user data were added. No flashing, formatting, bootloader or recovery changes, or release publication were performed.
+
+
+## Additional upstream kit README review
+
+A fresh read of the current MT6768 A31 porting-kit README adds useful context:
+- Its maintainer describes the kit as developed while bringing up an Android 16 / One UI 8 port using the stock Android 12 vendor.
+- It labels the Samsung A31 4.14.186 tree as the daily-driver kernel source.
+- Its 29-patch A31 kernel stack is specifically based on a separate Xiaomi `fire` 4.19.325-cip tree, not the stock Samsung 4.14.186 tree.
+- The README documents a GSI port workflow and a produced GSI artifact, while explicitly stating that artifact was not physically boot-tested in the recorded run.
+- The kit README also describes a TWRP-flashable fstab workaround for a modified GSI/vendor pairing. That is not evidence that the untouched stock vendor or encrypted user data can be safely altered by MIFASK.
+
+This is stronger evidence that an Android 16/One UI 8 A31 effort exists upstream, but it does not supply MIFASK with a reviewed, legally reusable, immutable, end-to-end full-ROM build recipe. Do not transplant its 4.19 patch stack onto the 4.14.186 baseline, and do not treat its GSI artifact as a complete ROM or validated boot.
+
+Upstream reference: https://github.com/Mouhamad10/mt6768-a31-porting-kit
