@@ -5,6 +5,8 @@ on:
     paths:
       - "device/**"
       - "docs/**"
+      - "tests/**"
+      - "tools/**"
       - "upstream-sources.yml"
       - "README.md"
       - ".github/workflows/**"
@@ -12,6 +14,8 @@ on:
     paths:
       - "device/**"
       - "docs/**"
+      - "tests/**"
+      - "tools/**"
       - "upstream-sources.yml"
       - "README.md"
       - ".github/workflows/**"
@@ -74,3 +78,7 @@ jobs:
       - name: Validate A31 target contract and firmware evidence boundaries
         run: |
           python tools/validate_a31_contract.py
+
+      - name: Test A31 defconfig security auditor
+        run: |
+          python -m unittest tests/test_a31_defconfig_audit.py -v
