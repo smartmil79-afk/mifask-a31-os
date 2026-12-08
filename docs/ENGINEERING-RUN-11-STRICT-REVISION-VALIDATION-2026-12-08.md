@@ -11,12 +11,14 @@ Added `validate_observed_sha()` and invoked it for the UN1CA, MT6768 kit, and hi
 Commits:
 - `4f06ee985b6edde51930a3464701e075bd0412de` — Reject malformed upstream revision evidence.
 - `da53fc626e7d5506a8c2ed7c7d8171c7fda0aa4c` — Test strict upstream revision evidence validation.
+- `7f65f0496afff557aaad41a30426050627a603a3` — Add this engineering report.
+- `b553e6605f6a007eaa337519ba279e63e5e7ef8a` — Link the report from README.
 
 The test module now contains six test methods. The new tests are committed, but a fresh GitHub Actions run was not returned by the commit-run lookup at the time of this report. Do not treat them as CI-passed until a run completes.
 
 ## Repository and upstream review
 
-- MIFASK default branch: `main`; latest commit verified during this run: `da53fc626e7d5506a8c2ed7c7d8171c7fda0aa4c`.
+- MIFASK default branch: `main`; latest commit verified during this run: `b553e6605f6a007eaa337519ba279e63e5e7ef8a`.
 - MIFASK open issues: none returned.
 - MIFASK open pull requests: none returned.
 - Current source manifest pins remain:
