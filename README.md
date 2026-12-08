@@ -27,6 +27,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - [A31 kernel workflow reproducibility and patch-safety audit — 8 December 2026](docs/A31-KERNEL-WORKFLOW-REPRODUCIBILITY-AUDIT-2026-12-08.md)
 - [Upstream A31 kernel build-pipeline audit — 7 December 2026](docs/UPSTREAM-BUILD-PIPELINE-AUDIT-2026-12-07.md)
 - [A31 upstream source licensing and reuse audit — 8 December 2026](docs/A31-SOURCE-LICENSING-AUDIT-2026-12-08.md)
+- [Historical A31 Android device-tree reference audit — 8 December 2026](docs/HISTORICAL-A31-DEVICE-TREE-REFERENCE-AUDIT-2026-12-08.md)
 - [Compatibility and release gates](docs/compatibility-gates.md)
 
 ## Repository layout
