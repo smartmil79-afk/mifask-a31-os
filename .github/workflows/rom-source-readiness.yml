@@ -105,7 +105,7 @@ jobs:
             --report reports/readiness.md \
             --unica-sha "${{ steps.inspect.outputs.unica_sha }}" \
             --kit-sha "${{ steps.inspect.outputs.kit_sha }}" \
-            --tree-sha "${{ steps.inspect.outputs.tree_sha }}" \\
+            --tree-sha "${{ steps.inspect.outputs.tree_sha }}" \
             --kernel-sha "${{ steps.inspect.outputs.kernel_sha }}"
           cat reports/readiness.md >> "$GITHUB_STEP_SUMMARY"
 
