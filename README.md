@@ -18,6 +18,7 @@ Android 16 / One UI 8 research and device-integration project for Samsung Galaxy
 The A31-specific porting kit is a useful device-specific reference, but its documented GSI and kernel workflows do not build a complete One UI ROM. The linked UN1CA branch does not currently expose the expected target/a31 device configuration, and the public supported-device list does not list SM-A315F. The ROM integration is therefore blocked until a verified A31 target configuration is available or implemented.
 
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
+- [Engineering run 11 — strict upstream revision validation — 8 December 2026](docs/ENGINEERING-RUN-11-STRICT-REVISION-VALIDATION-2026-12-08.md)
 - [Engineering run 11 — source readiness and cross-variant evidence](docs/ENGINEERING-RUN-11-2026-12-08.md)
 - [Engineering run 12 — upstream pin provenance and CI drift audit](docs/ENGINEERING-RUN-12-2026-12-08.md)
 - [Engineering run 11 — pinned Samsung SELinux enforcement source audit](docs/ENGINEERING-RUN-11-SELINUX-SOURCE-GATE-2026-12-08.md)
