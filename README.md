@@ -21,6 +21,7 @@ The A31-specific porting kit is a useful device-specific reference, but its docu
 - [Engineering run 11 — strict upstream revision validation — 8 December 2026](docs/ENGINEERING-RUN-11-STRICT-REVISION-VALIDATION-2026-12-08.md)
 - [Engineering run 11 — source readiness and cross-variant evidence](docs/ENGINEERING-RUN-11-2026-12-08.md)
 - [Engineering run 12 — upstream pin provenance and CI drift audit](docs/ENGINEERING-RUN-12-2026-12-08.md)
+- [Engineering run 11 — stock kernel source-pin coverage — 8 December 2026](docs/ENGINEERING-RUN-11-KERNEL-PIN-AUDIT-2026-12-08.md)
 - [Engineering run 11 — pinned Samsung SELinux enforcement source audit](docs/ENGINEERING-RUN-11-SELINUX-SOURCE-GATE-2026-12-08.md)
 - [Android 16 upstream research](docs/UPSTREAM-RESEARCH.md)
 - [Verified upstream audit — 7 December 2026](docs/UPSTREAM-AUDIT-2026-12-07.md)
