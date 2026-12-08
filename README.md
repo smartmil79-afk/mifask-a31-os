@@ -34,6 +34,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - [SELinux development-mode and production-enforcement audit — 8 December 2026](docs/A31-SELINUX-DEVELOP-ENFORCEMENT-AUDIT-2026-12-08.md)
 - [Engineering run 14 — inline encryption and F2FS encryption audit coverage — 8 December 2026](docs/ENGINEERING-RUN-14-2026-12-08.md)
 - [Engineering run 15 — verified source and CI snapshot — 8 December 2026](docs/ENGINEERING-RUN-15-2026-12-08.md)
+- [Upstream A31 kit safety and provenance audit — 8 December 2026](docs/UPSTREAM-A31-KIT-SAFETY-AND-PROVENANCE-AUDIT-2026-12-08.md)
 - [Compatibility and release gates](docs/compatibility-gates.md)
 
 ## Repository layout
@@ -41,7 +42,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - upstream-sources.yml: pinned source references and integration status.
 - docs/: research, audits, compatibility gates and integration decisions.
 - .github/workflows/profile-validation.yml: metadata and target-contract validation.
-- tools/validate_a31_contract.py: fail-closed consistency checks for firmware, partition, encryption and release-gate claims.
+- tools/validate_a31_contract.py: fail-closed consistency checks for firmware, partition, encryption and release claims.
 - .github/workflows/rom-source-readiness.yml: checks for an upstream A31 target directory and blocks generic builds if absent.
 
 ## Safety and release policy
