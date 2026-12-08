@@ -90,6 +90,17 @@ jobs:
           echo "kit_sha=$KIT_SHA" >> "$GITHUB_OUTPUT"
           echo "tree_sha=$TREE_SHA" >> "$GITHUB_OUTPUT"
 
+      - name: Compare observed upstream heads with reviewed manifest pins
+        shell: bash
+        run: |
+          python3 tools/audit_upstream_readiness.py \
+            --manifest upstream-sources.yml \
+            --report reports/readiness.md \
+            --unica-sha "${{ steps.inspect.outputs.unica_sha }}" \
+            --kit-sha "${{ steps.inspect.outputs.kit_sha }}" \
+            --tree-sha "${{ steps.inspect.outputs.tree_sha }}"
+          cat reports/readiness.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload source-readiness report
         uses: actions/upload-artifact@v4
         with:
