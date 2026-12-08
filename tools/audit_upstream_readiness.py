@@ -16,11 +16,22 @@ def reviewed_pins(text: str) -> dict[str, str]:
         match = re.search(r"(?m)^    reviewed_commit: ([0-9a-f]{40})\s*$", block)
         if match: found[name] = match.group(1)
     return found
+def validate_observed_sha(value: str, source: str) -> str:
+    """Reject abbreviated or malformed observed revisions before comparison."""
+    if not re.fullmatch(r"[0-9a-f]{40}", value):
+        raise ValueError(f"{source} must be a full 40-character lowercase Git SHA-1")
+    return value
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", required=True); p.add_argument("--report", required=True)
     p.add_argument("--unica-sha", required=True); p.add_argument("--kit-sha", required=True); p.add_argument("--tree-sha", required=True)
     a = p.parse_args(); pins = reviewed_pins(Path(a.manifest).read_text())
+    for label, value in (("UN1CA", a.unica_sha), ("MT6768 kit", a.kit_sha), ("A31 tree", a.tree_sha)):
+        try:
+            validate_observed_sha(value, label)
+        except ValueError as exc:
+            p.error(str(exc))
     observed = {"UN1CA Android 16 / One UI 8 build system": a.unica_sha, "MT6768 Galaxy A31 porting kit": a.kit_sha, "Historical Galaxy A31 LineageOS device tree": a.tree_sha}
     missing = [n for n in SOURCES if n not in pins]
     if missing: raise SystemExit("Missing 40-character reviewed_commit pin(s): " + ", ".join(missing))
