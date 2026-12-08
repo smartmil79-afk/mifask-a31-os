@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Compare observed upstream branch heads with reviewed immutable manifest pins."""
+from __future__ import annotations
+import argparse, re
+from pathlib import Path
+SOURCES = {
+    "UN1CA Android 16 / One UI 8 build system": "unica_sha",
+    "MT6768 Galaxy A31 porting kit": "kit_sha",
+    "Historical Galaxy A31 LineageOS device tree": "tree_sha",
+}
+def reviewed_pins(text: str) -> dict[str, str]:
+    found = {}
+    for block in re.split(r"(?m)^  - name: ", text)[1:]:
+        name = block.splitlines()[0].strip()
+        if name not in SOURCES: continue
+        match = re.search(r"(?m)^    reviewed_commit: ([0-9a-f]{40})\\s*$", block)
+        if match: found[name] = match.group(1)
+    return found
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--manifest", required=True); p.add_argument("--report", required=True)
+    p.add_argument("--unica-sha", required=True); p.add_argument("--kit-sha", required=True); p.add_argument("--tree-sha", required=True)
+    a = p.parse_args(); pins = reviewed_pins(Path(a.manifest).read_text())
+    observed = {"UN1CA Android 16 / One UI 8 build system": a.unica_sha, "MT6768 Galaxy A31 porting kit": a.kit_sha, "Historical Galaxy A31 LineageOS device tree": a.tree_sha}
+    missing = [n for n in SOURCES if n not in pins]
+    if missing: raise SystemExit("Missing 40-character reviewed_commit pin(s): " + ", ".join(missing))
+    lines = ["", "## Reviewed-pin drift (informational; pins are never rewritten)", "", "| Upstream | Reviewed pin | Observed branch head | Result |", "|---|---|---|---|"]
+    for name in SOURCES:
+        pin, head = pins[name], observed[name]
+        result = "MATCH" if pin == head else "DRIFT — review before adopting"
+        lines.append(f"| {name} | {pin} | {head} | **{result}** |")
+    lines += ["", "A branch-head change is not automatically accepted as a new build input. Review the diff, device applicability, licensing and dependency provenance, then update the manifest deliberately.", ""]
+    with Path(a.report).open("a") as f: f.write("\\n".join(lines))
+    print("\\n".join(lines)); return 0
+if __name__ == "__main__": raise SystemExit(main())
