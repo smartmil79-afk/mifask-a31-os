@@ -6,6 +6,8 @@ on:
     paths:
       - "upstream-sources.yml"
       - "docs/ROM-INTEGRATION-READINESS.md"
+      - "tools/audit_upstream_readiness.py"
+      - "tests/test_upstream_readiness_audit.py"
       - ".github/workflows/rom-source-readiness.yml"
 
 permissions:
@@ -17,6 +19,9 @@ jobs:
     steps:
       - name: Checkout MIFASK project
         uses: actions/checkout@v4
+
+      - name: Run reviewed-pin auditor regression tests
+        run: python -m unittest tests/test_upstream_readiness_audit.py -v
 
       - name: Inspect One UI target, MT6768 kit and historical A31 Android tree
         id: inspect
@@ -41,11 +46,7 @@ jobs:
           git -C upstream-a31-tree checkout --detach "$TREE_SHA"
 
           TARGET_FILES="$(git -C upstream-unica ls-tree -r --name-only "$UNICA_SHA" -- target/a31 || true)"
-          if [[ -n "$TARGET_FILES" ]]; then
-            TARGET_STATUS="PRESENT"
-          else
-            TARGET_STATUS="MISSING"
-          fi
+          if [[ -n "$TARGET_FILES" ]]; then TARGET_STATUS="PRESENT"; else TARGET_STATUS="MISSING"; fi
 
           for required in BoardConfig.mk AndroidProducts.mk lineage_a31.mk; do
             test -f "upstream-a31-tree/$required"
@@ -63,19 +64,17 @@ jobs:
             echo "- A31 kit commit: $KIT_SHA"
             echo "- Historical A31 Android tree branch: thirteen"
             echo "- Historical A31 Android tree commit: $TREE_SHA"
-            echo "- Historical tree structural checks: **PASS** (BoardConfig, product registration, mandatory proprietary vendor makefile include)"
+            echo "- Historical tree structural checks: **PASS**"
             echo "- UN1CA target/a31 files: **$TARGET_STATUS**"
             echo
             if [[ "$TARGET_STATUS" == "PRESENT" ]]; then
-              echo "A target directory exists. This is only a presence check; device configuration, firmware mapping, proprietary dependencies, build reproducibility and hardware compatibility still require review."
+              echo "Target directory exists, but full device, firmware, dependency and hardware review remains required."
               printf '%s\\n' "$TARGET_FILES" | head -80
-              echo
-              echo "**ROM build eligibility: BLOCKED pending full target and dependency review.**"
+              echo "**ROM build eligibility: BLOCKED pending full integration review.**"
             else
               echo "## BLOCKED"
-              echo "No target/a31 files were found in the inspected UN1CA commit. Do not run a generic One UI build or label any output as an A31 ROM."
-              echo "The historical LineageOS tree is a separate Android 13 reference and is not substituted for the missing One UI target."
-              echo
+              echo "No target/a31 files were found. Do not run a generic One UI build or label output as an A31 ROM."
+              echo "The historical LineageOS tree is a separate Android 13 reference."
               echo "**ROM build eligibility: CLOSED.**"
             fi
           } | tee reports/readiness.md
@@ -93,11 +92,11 @@ jobs:
       - name: Compare observed upstream heads with reviewed manifest pins
         shell: bash
         run: |
-          python3 tools/audit_upstream_readiness.py \
-            --manifest upstream-sources.yml \
-            --report reports/readiness.md \
-            --unica-sha "${{ steps.inspect.outputs.unica_sha }}" \
-            --kit-sha "${{ steps.inspect.outputs.kit_sha }}" \
+          python3 tools/audit_upstream_readiness.py \\
+            --manifest upstream-sources.yml \\
+            --report reports/readiness.md \\
+            --unica-sha "${{ steps.inspect.outputs.unica_sha }}" \\
+            --kit-sha "${{ steps.inspect.outputs.kit_sha }}" \\
             --tree-sha "${{ steps.inspect.outputs.tree_sha }}"
           cat reports/readiness.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -108,9 +107,6 @@ jobs:
           path: reports/readiness.md
           if-no-files-found: error
 
-      # This workflow reports evidence and must not be red merely because the
-      # ROM target is absent. Any future build job must independently require
-      # target_status == PRESENT plus the complete integration-readiness gate.
       - name: Keep ROM build eligibility closed when A31 target is absent
         if: steps.inspect.outputs.target_status != 'PRESENT'
         shell: bash
