@@ -10,7 +10,9 @@ CONFIG_DEFAULT_SECURITY="selinux"
 CONFIG_SDP=y
 CONFIG_CRYPTO_AES=y
 CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
 CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
 # CONFIG_ALWAYS_PERMISSIVE is not set
 # CONFIG_SECURITY_SELINUX_DEVELOP is not set
 # CONFIG_SECURITY_SELINUX_DISABLE is not set
@@ -24,25 +26,30 @@ CONFIG_DEFAULT_SECURITY="selinux"
 CONFIG_SDP=y
 CONFIG_CRYPTO_AES=y
 CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
 CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
 CONFIG_ALWAYS_PERMISSIVE=y
 """
         findings = audit(config)
         self.assertTrue(any("CONFIG_ALWAYS_PERMISSIVE" in item[1] for item in findings))
 
     def test_selinux_development_mode_requires_enforcement_evidence(self):
-        config = """\nCONFIG_SECURITY_SELINUX=y
+        config = """
+CONFIG_SECURITY_SELINUX=y
 CONFIG_DEFAULT_SECURITY="selinux"
 CONFIG_SECURITY_SELINUX_DEVELOP=y
 CONFIG_SDP=y
 CONFIG_CRYPTO_AES=y
 CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
 CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
 """
         findings = audit(config)
         self.assertTrue(any("CONFIG_SECURITY_SELINUX_DEVELOP" in item[1] for item in findings))
 
-    def test_missing_sdp_and_inline_crypto_are_errors(self):
+    def test_missing_sdp_and_encryption_features_are_errors(self):
         config = """
 CONFIG_SECURITY_SELINUX=y
 CONFIG_DEFAULT_SECURITY="selinux"
@@ -51,10 +58,9 @@ CONFIG_F2FS_FS=y
 """
         findings = audit(config)
         messages = " ".join(item[1] for item in findings)
-        self.assertIn("CONFIG_SDP", messages)
-        self.assertIn("CONFIG_CRYPTO_XTS", messages)
-        self.assertIn("CONFIG_BLK_INLINE_ENCRYPTION", messages)
-        self.assertIn("CONFIG_F2FS_FS_ENCRYPTION", messages)
+        for key in ("CONFIG_SDP", "CONFIG_CRYPTO_XTS", "CONFIG_BLK_INLINE_ENCRYPTION",
+                    "CONFIG_F2FS_FS_ENCRYPTION"):
+            self.assertIn(key, messages)
 
     def test_selinux_default_must_be_explicit(self):
         config = """
@@ -62,7 +68,9 @@ CONFIG_SECURITY_SELINUX=y
 CONFIG_SDP=y
 CONFIG_CRYPTO_AES=y
 CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
 CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
 """
         findings = audit(config)
         self.assertTrue(any("CONFIG_DEFAULT_SECURITY" in item[1] for item in findings))
