@@ -10,16 +10,15 @@ Android 16 / One UI 8 research and device-integration project for Samsung Galaxy
 - RAM/storage: 4 GB / 128 GB
 - Current software: One UI 4.1, Android 12
 - Reported baseband/build: A315FXXS5DXB1
-- Reported kernel: 4.14.186-25681560
-- Active CSC: ECT (OJM multi-CSC)
 - Target: Android 16 / One UI 8
 - Goal: stable daily-use experience
 
 ## Current development status
 
-The A31 porting kit is a useful device-specific reference, but its documented GSI and kernel workflows do not build a complete One UI ROM. The linked UN1CA branch does not currently expose the expected target/a31 device configuration, and the public supported-device list does not list SM-A315F. The ROM integration is therefore blocked until a verified A31 target configuration is available or implemented.
+The A31-specific porting kit is a useful device-specific reference, but its documented GSI and kernel workflows do not build a complete One UI ROM. The linked UN1CA branch does not currently expose the expected target/a31 device configuration, and the public supported-device list does not list SM-A315F. The ROM integration is therefore blocked until a verified A31 target configuration is available or implemented.
 
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
+- [Engineering run 11 — source readiness and cross-variant evidence](docs/ENGINEERING-RUN-11-2026-12-08.md)
 - [Android 16 upstream research](docs/UPSTREAM-RESEARCH.md)
 - [Verified upstream audit — 7 December 2026](docs/UPSTREAM-AUDIT-2026-12-07.md)
 - [A31 kernel device-tree and boot-chain source audit — 8 December 2026](docs/A31-KERNEL-DTS-AUDIT-2026-12-08.md)
@@ -44,7 +43,7 @@ The A31 porting kit is a useful device-specific reference, but its documented GS
 - docs/: research, audits, compatibility gates and integration decisions.
 - .github/workflows/profile-validation.yml: metadata and target-contract validation.
 - tools/validate_a31_contract.py: fail-closed consistency checks for firmware, partition, encryption and release claims.
-- .github/workflows/rom-source-readiness.yml: checks for an upstream A31 target directory and blocks generic builds if absent.
+- .github/workflows/rom-source-readiness.yml: inspects upstream source heads and historical A31 tree; reports missing target as BLOCKED without misclassifying the evidence job as a CI failure.
 
 ## Safety and release policy
 
