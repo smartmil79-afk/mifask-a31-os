@@ -34,6 +34,15 @@ sources:
     role: stock-kernel-reference
     status: branch-head-verified-stock-build-not-demonstrated
 
+  - name: Historical Galaxy A31 LineageOS device tree
+    repository: https://github.com/Galaxy-MT6768/android_device_samsung_a31
+    branch: thirteen
+    reviewed_commit: d6b9aefcc5799a78c5f25704663eb48fbb80411a
+    role: historical-device-tree-reference-only
+    status: android-13-reference-proprietary-blob-baseline-mismatch
+    license: Apache-2.0 for reviewed product/board makefiles; proprietary blobs are separately licensed and not redistributed
+    notes: BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. The proprietary-files.txt header identifies unpinned blobs from A315FXXU1DVG8, which does not match MIFASK's reported A315FXXS5DXB1 baseline. Do not use this blob list as a DXB1 extraction recipe without exact image-level comparison.
+
 release_gates:
   - device-specific-build-path-reviewed
   - source-and-dependency-licenses-reviewed
