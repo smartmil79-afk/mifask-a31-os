@@ -13,7 +13,7 @@ def reviewed_pins(text: str) -> dict[str, str]:
     for block in re.split(r"(?m)^  - name: ", text)[1:]:
         name = block.splitlines()[0].strip()
         if name not in SOURCES: continue
-        match = re.search(r"(?m)^    reviewed_commit: ([0-9a-f]{40})\\s*$", block)
+        match = re.search(r"(?m)^    reviewed_commit: ([0-9a-f]{40})\s*$", block)
         if match: found[name] = match.group(1)
     return found
 def main() -> int:
@@ -30,6 +30,6 @@ def main() -> int:
         result = "MATCH" if pin == head else "DRIFT — review before adopting"
         lines.append(f"| {name} | {pin} | {head} | **{result}** |")
     lines += ["", "A branch-head change is not automatically accepted as a new build input. Review the diff, device applicability, licensing and dependency provenance, then update the manifest deliberately.", ""]
-    with Path(a.report).open("a") as f: f.write("\\n".join(lines))
-    print("\\n".join(lines)); return 0
+    with Path(a.report).open("a") as f: f.write("\n".join(lines))
+    print("\n".join(lines)); return 0
 if __name__ == "__main__": raise SystemExit(main())
