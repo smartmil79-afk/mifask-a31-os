@@ -13,6 +13,7 @@ REQUIRED = ("CONFIG_SECURITY_SELINUX", "CONFIG_SDP", "CONFIG_CRYPTO_AES",
             "CONFIG_CRYPTO_XTS", "CONFIG_F2FS_FS")
 UNSAFE = ("CONFIG_ALWAYS_PERMISSIVE", "CONFIG_SECURITY_SELINUX_DISABLE")
 
+
 def parse(text):
     values = {}
     for line in text.splitlines():
@@ -25,6 +26,7 @@ def parse(text):
                 values[match.group(1)] = "n"
     return values
 
+
 def audit(text):
     cfg = parse(text)
     findings = []
@@ -34,9 +36,12 @@ def audit(text):
     for key in UNSAFE:
         if cfg.get(key) in ("y", "m"):
             findings.append(("BLOCKER", f"unsafe setting enabled: {key}={cfg[key]}"))
-    if cfg.get("CONFIG_SECURITY_SELINUX") == "y" and cfg.get("CONFIG_DEFAULT_SECURITY") not in ('"selinux"', None):
-        findings.append(("ERROR", "SELinux is enabled but is not the configured default security module"))
+    if cfg.get("CONFIG_SECURITY_SELINUX") == "y":
+        default = cfg.get("CONFIG_DEFAULT_SECURITY")
+        if default != '"selinux"':
+            findings.append(("ERROR", "SELinux is enabled but CONFIG_DEFAULT_SECURITY is not explicitly set to selinux"))
     return findings
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -51,6 +56,7 @@ def main():
         print(f"{level}: {message}")
     print("NOTE: audit is static; it does not prove runtime SELinux, F2FS, inline-crypto, or SDP operation.")
     return 1 if args.enforce else 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
