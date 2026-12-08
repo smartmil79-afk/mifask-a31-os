@@ -45,3 +45,13 @@ These upstream details are leads and must be checked against exact device images
 - ROM image produced: no.
 - Device boot tested: no.
 - Safe next action: obtain and review the complete target/source configuration and implement the missing device integration; do not launch a generic UN1CA build.
+
+## Evidence clarification — 9 December 2026
+
+The target contract now records external upstream artifact identifiers and SHA-256 metadata for the reported DXB1 AP/Vendor baseline. This is provenance metadata only: the exact authorized package bytes have not been retrieved into the MIFASK analysis workspace and independently re-hashed there. Do not describe the firmware as locally acquired or image-inspected until that step is completed.
+
+The pinned stock kernel defconfig has also been inspected for F2FS encryption, inline block encryption and Samsung SDP configuration symbols. Those static settings do not prove runtime encryption, SDP key compatibility, SELinux enforcing state, or successful access to existing encrypted userdata.
+
+The latest confirmed MIFASK validation is run 48169303442 (#129), conclusion success. It ran metadata/contract checks, regression tests and the pinned SELinux source audit. It produced no artifacts and was not a kernel or ROM build.
+
+See [Engineering run 16 — firmware provenance and CI evidence reconciliation](ENGINEERING-RUN-16-FIRMWARE-PROVENANCE-RECONCILIATION-2026-12-09.md) for exact source revisions, CI steps and remaining evidence requirements.
