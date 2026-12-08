@@ -54,3 +54,8 @@ The A31-specific porting kit is a useful device-specific reference, but its docu
 ## Safety and release policy
 
 Do not label any artifact a flashable ROM until it is built from a reviewed device-specific source configuration, its provenance and hashes are recorded, and it is validated on the exact SM-A315F. Preserve the stock recovery path and encrypted user data. No automated flashing, partition formatting or release publication is enabled. A kernel-only package or GSI packaging job is not a complete ROM.
+
+
+## Latest engineering report
+
+- [Source-readiness recovery and upstream evidence (2026-12-08)](docs/ENGINEERING-RUN-14-SOURCE-READINESS-RECOVERY-2026-12-08.md)
