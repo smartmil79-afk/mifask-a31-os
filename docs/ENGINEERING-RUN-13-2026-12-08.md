@@ -50,3 +50,27 @@ The GitHub Actions API did not return a workflow run associated with the final d
 - Obtain and locally hash-check the authorized stock firmware artifact; inspect AP boot/DTB/DTBO/vbmeta and fstab without modifying the handset.
 - Reproduce the stock kernel build with immutable toolchain and source inputs before changing kernel code.
 - Keep device writes, flashing, partition formatting, bootloader changes, and release publication disabled.
+
+
+## Follow-up engineering run — upstream pin CI hardening (8 December 2026)
+
+The current main head was inspected along with the pinned upstream references. The manifest pins remain UN1CA `0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439`, MT6768 kit `7de4b276072cc44261bd154a9daf788084013523`, stock kernel `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`, and historical A31 tree `d6b9aefcc5799a78c5f25704663eb48fbb80411a`. No open MIFASK issues or pull requests were returned. The newest kit commit remains A41-specific; the kernel and historical A31 tree have no newer commits in the inspected recent history.
+
+### CI changes made
+
+- Added negative tests for short, non-hex and missing reviewed pins.
+- Ensured changes to the upstream auditor and its tests trigger source-readiness CI.
+- Added the pin-auditor tests as an explicit source-readiness step.
+- Corrected shell line-continuation escaping in the source-readiness workflow.
+- Added the pin-auditor regression suite to the main project validation workflow.
+
+Commits:
+- `a5c441580f447c51520fd3519af7c7a252deda81`
+- `78bc1355bb979aec4e02b7de84fb9abd3c964b68`
+- `87f2dca449757b02e83e3394e4ca07b4a7b9ddc7`
+- `9dc8f6b92b6e9133a9c657cba14403082f2e7915`
+- `91d5f85068cf34860ef924bd44ad7c58cca74ca9`
+
+The latest confirmed completed validation before these edits was run `48114533533`, successful. No workflow run was returned for the latest commits at inspection time; therefore the new tests and workflow changes are not yet claimed as CI-passed.
+
+The ROM build remains closed: no complete Android 16 A31 target is verified, no clean reproducible stock kernel build is demonstrated, and the historical proprietary baseline mismatch (DVG8 versus the recorded DXB1 baseline) remains unresolved. No firmware was committed and no device writes or release publication are enabled.
