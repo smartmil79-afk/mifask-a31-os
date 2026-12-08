@@ -1,6 +1,7 @@
 import unittest
 from tools.audit_a31_defconfig import audit
 
+
 class DefconfigAuditTests(unittest.TestCase):
     def test_secure_required_profile_passes(self):
         config = """
@@ -39,6 +40,18 @@ CONFIG_F2FS_FS=y
         messages = " ".join(item[1] for item in findings)
         self.assertIn("CONFIG_SDP", messages)
         self.assertIn("CONFIG_CRYPTO_XTS", messages)
+
+    def test_selinux_default_must_be_explicit(self):
+        config = """
+CONFIG_SECURITY_SELINUX=y
+CONFIG_SDP=y
+CONFIG_CRYPTO_AES=y
+CONFIG_CRYPTO_XTS=y
+CONFIG_F2FS_FS=y
+"""
+        findings = audit(config)
+        self.assertTrue(any("CONFIG_DEFAULT_SECURITY" in item[1] for item in findings))
+
 
 if __name__ == "__main__":
     unittest.main()
