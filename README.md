@@ -19,6 +19,7 @@ The A31-specific porting kit is a useful device-specific reference, but its docu
 
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
 - [Engineering run 11 — source readiness and cross-variant evidence](docs/ENGINEERING-RUN-11-2026-12-08.md)
+- [Engineering run 12 — upstream pin provenance and CI drift audit](docs/ENGINEERING-RUN-12-2026-12-08.md)
 - [Engineering run 11 — pinned Samsung SELinux enforcement source audit](docs/ENGINEERING-RUN-11-SELINUX-SOURCE-GATE-2026-12-08.md)
 - [Android 16 upstream research](docs/UPSTREAM-RESEARCH.md)
 - [Verified upstream audit — 7 December 2026](docs/UPSTREAM-AUDIT-2026-12-07.md)
@@ -45,6 +46,7 @@ The A31-specific porting kit is a useful device-specific reference, but its docu
 - docs/: research, audits, compatibility gates and integration decisions.
 - .github/workflows/profile-validation.yml: metadata and target-contract validation.
 - tools/validate_a31_contract.py: fail-closed consistency checks for firmware, partition, encryption and release claims.
+- tools/audit_upstream_readiness.py: compares observed upstream heads with immutable reviewed pins; drift is reported, never auto-adopted.
 - .github/workflows/rom-source-readiness.yml: inspects upstream source heads and historical A31 tree; reports missing target as BLOCKED without misclassifying the evidence job as a CI failure.
 
 ## Safety and release policy
