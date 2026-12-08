@@ -21,31 +21,29 @@ class ReviewedPinTests(unittest.TestCase):
         self.assertEqual(len(M.reviewed_pins(text)), 3)
 
     def test_ignores_unrelated_sources(self):
-        self.assertEqual(
-            M.reviewed_pins(
-                "sources:\\n  - name: Other\\n"
-                "    reviewed_commit: 0123456789abcdef0123456789abcdef01234567"
-            ),
-            {},
-        )
+        text = """sources:
+  - name: Other
+    reviewed_commit: 0123456789abcdef0123456789abcdef01234567
+"""
+        self.assertEqual(M.reviewed_pins(text), {})
 
     def test_rejects_short_or_non_hex_reviewed_pin_by_omitting_it(self):
         for pin in ("1234", "g" * 40, "0" * 39):
             with self.subTest(pin=pin):
-                text = (
-                    "sources:\\n  - name: UN1CA Android 16 / One UI 8 build system\\n"
-                    f"    reviewed_commit: {pin}\\n"
-                )
+                text = f"""sources:
+  - name: UN1CA Android 16 / One UI 8 build system
+    reviewed_commit: {pin}
+"""
                 self.assertNotIn(
                     "UN1CA Android 16 / One UI 8 build system",
                     M.reviewed_pins(text),
                 )
 
     def test_missing_known_source_is_not_silently_filled(self):
-        text = (
-            "sources:\\n  - name: UN1CA Android 16 / One UI 8 build system\\n"
-            "    reviewed_commit: 0123456789abcdef0123456789abcdef01234567\\n"
-        )
+        text = """sources:
+  - name: UN1CA Android 16 / One UI 8 build system
+    reviewed_commit: 0123456789abcdef0123456789abcdef01234567
+"""
         pins = M.reviewed_pins(text)
         self.assertEqual(len(pins), 1)
         self.assertNotIn("MT6768 Galaxy A31 porting kit", pins)
