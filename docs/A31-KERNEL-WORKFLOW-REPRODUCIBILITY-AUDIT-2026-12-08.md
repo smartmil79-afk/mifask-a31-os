@@ -87,3 +87,23 @@ its latest commit is A41-specific and is not imported as A31 evidence.
 - Keep flashing, partition writes, bootloader/recovery changes and release
   publication disabled pending physical validation on the exact SM-A315F.
 
+
+
+## Additional line-by-line workflow findings (verified 2026-12-08)
+
+The workflow blob at the pinned kernel commit is
+`936b24a9bf009bb958f48f9dfc2e5e0a1e0ca72e`. Further inspection confirms:
+
+- Both `apply_openola` and `apply_bpf` default to `true`; these are experimental patch series, not the clean stock baseline.
+- `skip_failed` also defaults to `true`. The patch fallback can apply with fuzz, and its generated commit command is guarded by `|| true`; therefore a commit failure can be treated as a successful patch application.
+- The workflow's source URL is `SN-Abdullah-Al-Noman/SM-A315F`, while the reviewed canonical source pin is `Mouhamad10/SM-A315F`. The workflow does not checkout the reviewed SHA.
+- It installs a named Clang 14 release archive without verifying its SHA-256.
+- If the expected A31/MT6768 defconfig search returns nothing, it falls back to the first config in the directory. This must not be allowed in a device-specific reproducibility pipeline.
+- The package step clones AnyKernel3 and explicitly changes `do.devicecheck=1` to `do.devicecheck=0`. MIFASK will not adopt this release behavior.
+- The artifact is a kernel-only AnyKernel ZIP/image. It contains no system/vendor/product build and does not establish boot header, DTB/DTBO, AVB, encryption, SDP or physical-device compatibility.
+
+These details reinforce the existing decision: the workflow is research material only, not an approved MIFASK kernel build recipe.
+
+## Source readiness execution evidence
+
+MIFASK source-readiness run [48070500169](https://github.com/smartmil79-afk/mifask-a31-os/actions/runs/48070500169) completed successfully on 8 December 2026. Its five substantive steps passed and it uploaded artifact `a31-rom-source-readiness` (artifact ID `16170844886`, SHA-256 `a4857f9e6d130dc963cb7f629664ccad1a01679f40e3195344f59510d86bbe2e`). The report correctly records the missing `target/a31` and closed ROM-build eligibility. This is evidence-pipeline success, not build readiness.
