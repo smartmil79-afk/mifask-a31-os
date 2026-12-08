@@ -36,6 +36,7 @@ The A31-specific porting kit is a useful device-specific reference, but its docu
 - [Engineering run 14 — inline encryption and F2FS encryption audit coverage — 8 December 2026](docs/ENGINEERING-RUN-14-2026-12-08.md)
 - [Engineering run 15 — verified source and CI snapshot — 8 December 2026](docs/ENGINEERING-RUN-15-2026-12-08.md)
 - [Upstream A31 kit safety and provenance audit — 8 December 2026](docs/UPSTREAM-A31-KIT-SAFETY-AND-PROVENANCE-AUDIT-2026-12-08.md)
+- [Historical A31 proprietary extraction baseline audit — 8 December 2026](docs/HISTORICAL-A31-PROPRIETARY-BASELINE-AUDIT-2026-12-08.md)
 - [Compatibility and release gates](docs/compatibility-gates.md)
 
 ## Repository layout
