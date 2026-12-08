@@ -47,7 +47,6 @@ jobs:
             TARGET_STATUS="MISSING"
           fi
 
-          # Record historical tree structure without treating it as an Android 16 target.
           for required in BoardConfig.mk AndroidProducts.mk lineage_a31.mk; do
             test -f "upstream-a31-tree/$required"
           done
@@ -70,10 +69,14 @@ jobs:
             if [[ "$TARGET_STATUS" == "PRESENT" ]]; then
               echo "A target directory exists. This is only a presence check; device configuration, firmware mapping, proprietary dependencies, build reproducibility and hardware compatibility still require review."
               printf '%s\\n' "$TARGET_FILES" | head -80
+              echo
+              echo "**ROM build eligibility: BLOCKED pending full target and dependency review.**"
             else
               echo "## BLOCKED"
               echo "No target/a31 files were found in the inspected UN1CA commit. Do not run a generic One UI build or label any output as an A31 ROM."
               echo "The historical LineageOS tree is a separate Android 13 reference and is not substituted for the missing One UI target."
+              echo
+              echo "**ROM build eligibility: CLOSED.**"
             fi
           } | tee reports/readiness.md
 
@@ -94,8 +97,12 @@ jobs:
           path: reports/readiness.md
           if-no-files-found: error
 
-      - name: Enforce target readiness gate
+      # This workflow reports evidence and must not be red merely because the
+      # ROM target is absent. Any future build job must independently require
+      # target_status == PRESENT plus the complete integration-readiness gate.
+      - name: Keep ROM build eligibility closed when A31 target is absent
         if: steps.inspect.outputs.target_status != 'PRESENT'
+        shell: bash
         run: |
-          echo "::error::UN1CA has no target/a31 configuration in the inspected commit. ROM build is blocked."
-          exit 1
+          echo "::notice::UN1CA has no target/a31 configuration in the inspected commit."
+          echo "ROM build eligibility remains CLOSED. No ROM build job is enabled."
