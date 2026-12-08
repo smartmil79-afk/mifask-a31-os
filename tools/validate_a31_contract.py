@@ -74,3 +74,12 @@ for key in ("automatic_device_writes", "automatic_partition_formatting",
     require(policy[key] is False, f"automation policy {key} remains disabled")
 
 print("PASS: A31 contract is internally consistent; metadata checks only.")
+
+historical = next((s for s in sources["sources"] if s["name"] == "Historical Galaxy A31 LineageOS device tree"), None)
+require(historical is not None, "historical A31 tree is explicitly pinned as reference-only")
+require(historical["reviewed_commit"] == "d6b9aefcc5799a78c5f25704663eb48fbb80411a",
+        "historical A31 tree pin matches the inspected immutable commit")
+require(historical["status"] == "android-13-reference-proprietary-blob-baseline-mismatch",
+        "historical tree is not misrepresented as a DXB1 proprietary source")
+require("A315FXXU1DVG8" in historical["notes"] and "A315FXXS5DXB1" in historical["notes"],
+        "different proprietary and MIFASK firmware baselines remain explicitly distinguished")
