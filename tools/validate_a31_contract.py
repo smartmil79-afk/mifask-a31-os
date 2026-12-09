@@ -83,3 +83,22 @@ require(historical["status"] == "android-13-reference-proprietary-blob-baseline-
         "historical tree is not misrepresented as a DXB1 proprietary source")
 require("A315FXXU1DVG8" in historical["notes"] and "A315FXXS5DXB1" in historical["notes"],
         "different proprietary and MIFASK firmware baselines remain explicitly distinguished")
+
+vendor_compat = contract["evidence"]["vendor_compatibility"]
+require(vendor_compat["cross_variant_module_reuse_allowed"] is False,
+        "A315G-fingerprinted vendor_dlkm/odm_dlkm modules are explicitly excluded")
+require(vendor_compat["evidence_status"] == "upstream-report-not-locally-byte-verified",
+        "cross-variant module finding is not misrepresented as local image verification")
+require(vendor_compat["image_label_reported"] == "SM-A315F"
+        and vendor_compat["module_fingerprint_reported"] == "SM-A315G",
+        "reported image label and module fingerprint remain distinct")
+require(vendor_compat["system_sdk_reported"] == 37
+        and vendor_compat["vendor_vndk_reported"] == 31
+        and vendor_compat["sdk_vndk_gap"] == 6,
+        "System SDK 37 versus Vendor VNDK 31 gap is recorded accurately")
+require(vendor_compat["matching_vndk_apex_reported_present"] is True,
+        "matching VNDK 31 APEX presence is recorded as reported evidence")
+require(vendor_compat["elf_namespace_runtime_compatibility_verified"] is False,
+        "VNDK APEX presence is not treated as runtime ELF compatibility proof")
+require(vendor_compat["physical_device_boot_verified"] is False,
+        "upstream GSI/vendor evidence is not misrepresented as physical boot")
