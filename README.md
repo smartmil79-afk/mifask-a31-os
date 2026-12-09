@@ -84,3 +84,5 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 - [Source-readiness recovery and upstream evidence (2026-12-08)](docs/ENGINEERING-RUN-14-SOURCE-READINESS-RECOVERY-2026-12-08.md)
 
 - [Engineering run 28 — upstream head refresh and build blockers — 9 December 2026](docs/ENGINEERING-RUN-28-UPSTREAM-HEAD-REFRESH-2026-12-09.md)
+
+- [Engineering run 31 — corrected upstream diff and stock kernel workflow audit — 9 December 2026](docs/ENGINEERING-RUN-31-UPSTREAM-DIFF-AND-KERNEL-WORKFLOW-AUDIT-2026-12-09.md)
