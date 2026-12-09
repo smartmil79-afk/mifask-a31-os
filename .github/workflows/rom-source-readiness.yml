@@ -57,9 +57,6 @@ jobs:
           git -C upstream-a31-kit fetch origin "$A31_EVIDENCE_SHA" --depth=1
           mkdir -p upstream-a31-evidence
           git -C upstream-a31-kit archive "$A31_EVIDENCE_SHA" README.md docs/01-device-facts.md | tar -x -C upstream-a31-evidence
-          python tools/audit_a31_bringup_evidence.py \
-            --readme upstream-a31-evidence/README.md \
-            --device-facts upstream-a31-evidence/docs/01-device-facts.md
 
           git clone --filter=blob:none --no-checkout https://github.com/Galaxy-MT6768/android_device_samsung_a31.git upstream-a31-tree
           git -C upstream-a31-tree fetch origin thirteen --depth=1
@@ -70,6 +67,11 @@ jobs:
           git -C upstream-a31-kernel fetch origin A315FXXS5DXB1 --depth=1
           KERNEL_SHA="$(git -C upstream-a31-kernel rev-parse FETCH_HEAD)"
           git -C upstream-a31-kernel checkout --detach "$KERNEL_SHA"
+          python tools/audit_a31_bringup_evidence.py \
+            --readme upstream-a31-evidence/README.md \
+            --device-facts upstream-a31-evidence/docs/01-device-facts.md \
+            --kernel-config upstream-a31-kernel/arch/arm64/configs/a31_defconfig
+
 
           TARGET_FILES="$(git -C upstream-unica ls-tree -r --name-only "$UNICA_SHA" -- target/a31 || true)"
           if [[ -n "$TARGET_FILES" ]]; then TARGET_STATUS="PRESENT"; else TARGET_STATUS="MISSING"; fi
