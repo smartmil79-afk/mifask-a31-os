@@ -48,7 +48,8 @@ sources:
     role: historical-device-tree-reference-only
     status: android-13-reference-proprietary-blob-baseline-mismatch
     license: Apache-2.0 for reviewed product/board makefiles; proprietary blobs are separately licensed and not redistributed
-    notes: BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. proprietary-files.txt identifies A315FXXU1DVG8 blobs, not the reported DXB1 baseline. Not a DXB1 extraction recipe.
+    notes: >-
+      BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. The historical proprietary-files.txt identifies blobs from SM-A315F build A315FXXU1DVG8, whereas MIFASK's recorded stock vendor baseline is A315FXXS5DXB1. These are distinct firmware builds; the historical blob list is not a DXB1 extraction recipe.
 
 upstream_review:
   reviewed_date: "2026-12-09"
