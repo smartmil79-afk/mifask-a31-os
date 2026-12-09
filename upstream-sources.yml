@@ -24,12 +24,12 @@ sources:
   - name: MT6768 Galaxy A31 porting kit
     repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
     branch: main
-    reviewed_commit: 7690426bf8159c53bacdf39456c87630df63803b
+    reviewed_commit: 769aea445c5653e62e76b90d3153b6b1b1159a2a
     a31_android16_evidence_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     role: device-specific-bringup-reference
     status: current-head-reviewed-a41-kernel-workflow-delta-a31-evidence-pinned-not-rom-builder
     license: GitHub repository metadata reports NOASSERTION; README states kernel patches are GPL-2.0 and scripts/docs are as-is. Verify per-file and dependency licensing before reuse.
-    notes: The current main head was independently checked on 2026-12-09 at 7690426bf8159c53bacdf39456c87630df63803b. Compare with immutable A31 evidence commit a888e4d reports 5 commits ahead and 0 behind; all five intervening commits modify only .github/workflows/build-kernel.yml and are A41 build-workflow work, not A31 device integration. The workflow defaults to an A41 kernel/ref and a41_defconfig; its A31 patch step is explicitly disabled. Open draft PR #19 proposes a separate read-only Linux 6.6 source inventory/preflight, not a completed 6.6 port or ROM build. Open draft PR #12 continues GSI/EROFS forensic work; it remains system-image/GSI scope. Open draft PR #13 reports an SM-A315F-labelled Lumi system image whose vendor_dlkm and odm_dlkm fingerprints identify SM-A315G; it also reports System SDK 37 against Vendor VNDK 31, with a VNDK 31 APEX present but ELF namespace/runtime compatibility unresolved. Treat these as upstream report findings, not MIFASK local byte verification; do not reuse the cross-variant modules. PR #14 remains draft SELinux/target-kernel compatibility work. The README describes historical One UI 8 bring-up using stock DXB1 Vendor, but MIFASK has not independently reproduced it. Retain A31 facts at the immutable evidence commit. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
+    notes: The current main head was independently checked on 2026-12-09 at 769aea445c5653e62e76b90d3153b6b1b1159a2a. Compare with immutable A31 evidence commit a888e4d reports 8 commits ahead and 0 behind; all five intervening commits modify only .github/workflows/build-kernel.yml and are A41 build-workflow work, not A31 device integration. The workflow defaults to an A41 kernel/ref and a41_defconfig; its A31 patch step is explicitly disabled. Open draft PR #19 proposes a separate read-only Linux 6.6 source inventory/preflight, not a completed 6.6 port or ROM build. Open draft PR #12 continues GSI/EROFS forensic work; it remains system-image/GSI scope. Open draft PR #13 reports an SM-A315F-labelled Lumi system image whose vendor_dlkm and odm_dlkm fingerprints identify SM-A315G; it also reports System SDK 37 against Vendor VNDK 31, with a VNDK 31 APEX present but ELF namespace/runtime compatibility unresolved. Treat these as upstream report findings, not MIFASK local byte verification; do not reuse the cross-variant modules. PR #14 remains draft SELinux/target-kernel compatibility work. The README describes historical One UI 8 bring-up using stock DXB1 Vendor, but MIFASK has not independently reproduced it. Retain A31 facts at the immutable evidence commit. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
 
   - name: Samsung Galaxy A31 kernel
     repository: https://github.com/Mouhamad10/SM-A315F
@@ -51,12 +51,12 @@ sources:
 
 upstream_review:
   reviewed_date: "2026-12-09"
-  mt6768_main_head: 7690426bf8159c53bacdf39456c87630df63803b
+  mt6768_main_head: 769aea445c5653e62e76b90d3153b6b1b1159a2a
   mt6768_main_vs_a31_evidence:
     base: a888e4d0aea9d54e93e79c9132f1461596914f3c
-    ahead_by: 5
+    ahead_by: 8
     behind_by: 0
-    assessment: all five intervening commits modify only the A41-oriented build-kernel workflow; no A31 target integration change identified
+    assessment: the eight-commit delta includes A41 kernel-workflow changes and A41 checkpoint-recovery documentation; no A31 target integration change identified
   open_work_items:
     - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
       pull_request: 19
@@ -108,3 +108,4 @@ automation_policy:
 # PR #19 remains an open draft at head 3070cd61e80a8ebd1cfca42ac62313a718263d19; its head status endpoint reported zero commit statuses at review time.
 # Its own bring-up plan marks only source provenance (stage 0) complete. A31 DTS, S2MU106 power/USB, Samsung display/touch and boot integration remain unstarted or blocked; no 6.6 kernel build is claimed.
 \n# Review 2026-12-09: current MT6768 main head 7690426b is five commits beyond the immutable A31 evidence; compare shows all five changes confined to the A41-oriented build-kernel workflow.\n# PR13 reports A315G module fingerprints in an A315F-labelled system image and an SDK37/VNDK31 gap; MIFASK forbids donor reuse and treats the report as unverified until local AP/Vendor bytes are inspected.\n
+# Review 2026-12-09 13:07 +0100: MT6768 main advanced to 769aea445c5653e62e76b90d3153b6b1b1159a2a (8 commits ahead of immutable A31 evidence, 0 behind). Latest commit documents A41 checkpoint recovery and unresolved compatibility blockers; not an A31 ROM integration.
