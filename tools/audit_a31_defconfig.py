@@ -2,7 +2,7 @@
 """Audit an A31 kernel .config without modifying it.
 
 Exit 0 by default so historical upstream configurations can be reported.
-Use --enforce to fail when unsafe or required settings are found.
+Use --enforce to fail when unsafe, missing, or ambiguous settings are found.
 """
 import argparse
 from pathlib import Path
@@ -17,21 +17,30 @@ UNSAFE = ("CONFIG_ALWAYS_PERMISSIVE", "CONFIG_SECURITY_SELINUX_DISABLE")
 
 
 def parse(text):
+    """Return last observed values plus every symbol assigned more than once."""
     values = {}
+    counts = {}
     for line in text.splitlines():
-        match = re.match(r"^(CONFIG_[A-Za-z0-9_]+)=(.*)$", line.strip())
+        line = line.strip()
+        match = re.match(r"^(CONFIG_[A-Za-z0-9_]+)=(.*)$", line)
         if match:
-            values[match.group(1)] = match.group(2)
+            key, value = match.groups()
         else:
-            match = re.match(r"^# (CONFIG_[A-Za-z0-9_]+) is not set$", line.strip())
-            if match:
-                values[match.group(1)] = "n"
-    return values
+            match = re.match(r"^# (CONFIG_[A-Za-z0-9_]+) is not set$", line)
+            if not match:
+                continue
+            key, value = match.group(1), "n"
+        counts[key] = counts.get(key, 0) + 1
+        values[key] = value
+    duplicates = sorted(key for key, count in counts.items() if count > 1)
+    return values, duplicates
 
 
 def audit(text):
-    cfg = parse(text)
+    cfg, duplicates = parse(text)
     findings = []
+    for key in duplicates:
+        findings.append(("BLOCKER", f"ambiguous duplicate assignment: {key}"))
     for key in REQUIRED:
         if cfg.get(key) not in ("y", "m"):
             findings.append(("ERROR", f"required setting absent/disabled: {key}"))
