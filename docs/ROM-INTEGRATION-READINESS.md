@@ -61,3 +61,17 @@ The new verifier was committed, but its Actions execution was not yet visible wh
 
 
 The first CI execution of the new documentation pin failed because the GitHub web `/raw/` route did not return the exact raw blob bytes. The verifier now uses the canonical `raw.githubusercontent.com` endpoint and has a known Git-object hash unit test. The correction is committed; post-correction CI has not yet been observed. See [Engineering Run 36](ENGINEERING-RUN-36-IMMUTABLE-UPSTREAM-DEVICE-FACTS-PROVENANCE-2026-12-09.md).
+
+
+## Fresh CI and upstream-head snapshot — 2026-12-09 20:12 UTC
+
+The immutable device-facts verifier correction is now confirmed by GitHub Actions. Push commit `5a20d119a8cf4a53c69c9c93c24d7aa6dcfb8573` completed both relevant workflows successfully:
+
+- Main validation run #234 (`48394504997`): all eight job steps completed successfully, including immutable device-facts provenance, target/firmware contracts, Kconfig/SELinux source audits, and SDP/storage checks. This is static validation only; it produced no build artifact.
+- Source readiness run #53 (`48394505024`): all seven job steps completed successfully. Its 36 regression tests passed; immutable A31 evidence and historical tree checks passed; observed UN1CA, MT6768 kit, historical tree and Samsung kernel heads all matched their reviewed pins. The report artifact was uploaded as `a31-rom-source-readiness`, artifact ID `16329074292`, SHA-256 `cf8b1fd26f1e7f7edf1355204abbc71c0e46db5995edd8d81d3d40c0681505b9`.
+
+Observed heads: UN1CA `0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439`; MT6768 kit `769aea445c5653e62e76b90d3153b6b1b1159a2a`; historical Android 13 A31 tree `d6b9aefcc5799a78c5f25704663eb48fbb80411a`; Samsung stock kernel `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`. All four matched the reviewed manifest pins.
+
+Important negative result: UN1CA branch `sixteen` still has no `target/a31` files. The workflow correctly kept ROM build eligibility CLOSED. This does not negate the separate maintainer-reported One UI 8 bring-up in the immutable MT6768 A31 evidence snapshot. The historical LineageOS tree remains Android 13 reference material only. The source-readiness artifact is a report, not a ROM or kernel artifact.
+
+The stock defconfig audit still reports `CONFIG_ALWAYS_PERMISSIVE=y` as a release blocker. Static SDP/F2FS configuration checks do not prove runtime Trustonic, encryption or key handling. Exact DXB1 AP/CSC bytes remain unavailable for local read-only verification. No ROM build, kernel compilation, or physical boot was performed.
