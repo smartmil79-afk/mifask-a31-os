@@ -122,5 +122,18 @@ CONFIG_F2FS_FS_ENCRYPTION=y
         self.assertTrue(any("CONFIG_DEFAULT_SECURITY" in item[1] for item in findings))
 
 
+    def test_pinned_stock_selinux_excerpt_remains_a_release_blocker(self):
+        from pathlib import Path
+        fixture = Path(__file__).parent / "fixtures" / "a31-stock-selinux-defconfig.txt"
+        findings = audit(fixture.read_text(encoding="utf-8"))
+        messages = " ".join(message for _, message in findings)
+        self.assertIn("unsafe setting enabled: CONFIG_ALWAYS_PERMISSIVE=y", messages)
+        self.assertIn("CONFIG_SECURITY_SELINUX_DEVELOP", messages)
+        self.assertEqual(
+            [level for level, message in findings if "CONFIG_ALWAYS_PERMISSIVE" in message],
+            ["BLOCKER"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
