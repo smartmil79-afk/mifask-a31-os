@@ -72,3 +72,8 @@ No flashing, partition formatting, bootloader or recovery modification, or relea
 ## Evidence-audit boundary correction — 9 December 2026
 
 The immutable upstream device-facts document is audited only for device, boot, filesystem and partition facts. Kernel Kconfig requirements are checked separately against the pinned Samsung source file `arch/arm64/configs/a31_defconfig` at the DXB1 branch head. The source-readiness audit now receives that exact defconfig after checkout and requires `CONFIG_MMC_CRYPTO_LEGACY=y`, `CONFIG_FSCRYPT_SDP=y`, `CONFIG_SDP=y`, `CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y`, `CONFIG_BLK_INLINE_ENCRYPTION=y`, and `CONFIG_F2FS_FS_ENCRYPTION=y`. This avoids incorrectly requiring kernel configuration strings to appear in prose documentation. Static Kconfig presence still does not prove runtime Trustonic/SDP behavior or data preservation.
+
+
+## Strict Kconfig parsing — 9 December 2026
+
+The A31 evidence auditor no longer uses substring checks for critical kernel settings. It parses active and disabled assignments by symbol and requires exactly one assignment with the expected enabled value. A duplicate disabled line or conflicting second value now fails closed. Regression tests cover disabled duplicates, conflicting active duplicates and non-y values. See [Engineering run 22](ENGINEERING-RUN-22-STRICT-KCONFIG-AUDIT-2026-12-09.md).
