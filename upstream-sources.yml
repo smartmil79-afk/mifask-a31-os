@@ -19,7 +19,7 @@ sources:
     role: rom-build-system
     status: blocked-no-a31-target-config-verified
     license: GPL-3.0 project license; dependencies may differ
-    notes: Generic Samsung ROM build system; reviewed branch does not expose a verified target/a31 configuration and the public supported-device list omits SM-A315F. Historical One UI 8 bring-up described by the MT6768 kit is not equivalent to an independently verified reusable UN1CA target in this branch.
+    notes: The sixteen branch head was independently checked on 2026-12-09 and remains 0c2ea1d61ddc78ae8e6900787f9f9e7269b7b439. No verified target/a31 configuration or SM-A315F entry was established. Do not infer A31 support from the separate historical One UI 8 bring-up.
 
   - name: MT6768 Galaxy A31 porting kit
     repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
@@ -28,8 +28,8 @@ sources:
     a31_android16_evidence_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     role: device-specific-bringup-reference
     status: current-head-reviewed-a41-only-delta-a31-evidence-pinned-not-rom-builder
-    license: Kernel patches GPL-2.0; scripts and documentation stated as-is upstream; verify individual file/dependency licenses before reuse
-    notes: Current main head was compared with immutable A31 evidence commit on 2026-12-09. GitHub compare reports exactly 3 commits ahead and 0 behind. The latest commit is explicitly A41 ECCCI/PD include maintenance; the current README describes the kit as a kernel porting toolbox, not a complete ROM builder. Retain A31 hardware/boot/encryption facts at a888e4d. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
+    license: GitHub repository metadata reports NOASSERTION; README states kernel patches are GPL-2.0 and scripts/docs are as-is. Verify per-file and dependency licensing before reuse.
+    notes: The current main head was independently checked on 2026-12-09 at 85ec41e7a37b8770160f78b7ebb640df5126daea. Compare with immutable A31 evidence commit a888e4d reports 3 commits ahead and 0 behind; all three commits are A41-specific kernel fixes. Open draft PR #19 proposes a separate read-only Linux 6.6 source inventory/preflight, not a completed 6.6 port or ROM build. Open draft PR #12 continues GSI/EROFS forensic work; it remains system-image/GSI scope. The README describes historical One UI 8 bring-up using stock DXB1 Vendor, but MIFASK has not independently reproduced it. Retain A31 facts at the immutable evidence commit. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
 
   - name: Samsung Galaxy A31 kernel
     repository: https://github.com/Mouhamad10/SM-A315F
@@ -37,6 +37,7 @@ sources:
     reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
     role: stock-kernel-reference
     status: branch-head-verified-stock-build-not-demonstrated
+    notes: The branch head was independently checked on 2026-12-09 and still resolves to the reviewed commit. The actual a31_defconfig contains the reviewed SDP, fscrypt, MMC legacy crypto, inline-encryption and F2FS encryption settings; this is static config evidence only.
 
   - name: Historical Galaxy A31 LineageOS device tree
     repository: https://github.com/Galaxy-MT6768/android_device_samsung_a31
@@ -46,6 +47,29 @@ sources:
     status: android-13-reference-proprietary-blob-baseline-mismatch
     license: Apache-2.0 for reviewed product/board makefiles; proprietary blobs are separately licensed and not redistributed
     notes: BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. The proprietary-files.txt header identifies unpinned blobs from A315FXXU1DVG8, which does not match MIFASK's reported A315FXXS5DXB1 baseline. Do not use this blob list as a DXB1 extraction recipe without exact image-level comparison.
+
+upstream_review:
+  reviewed_date: "2026-12-09"
+  mt6768_main_head: 85ec41e7a37b8770160f78b7ebb640df5126daea
+  mt6768_main_vs_a31_evidence:
+    base: a888e4d0aea9d54e93e79c9132f1461596914f3c
+    ahead_by: 3
+    behind_by: 0
+    assessment: all three intervening commits are A41-specific; no A31 target change identified
+  open_work_items:
+    - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+      pull_request: 19
+      title: A31 Linux 6.6 source preflight
+      state: open-draft
+      assessment: read-only source inventory and config preflight; not a kernel build, port, or flashable artifact
+    - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
+      pull_request: 12
+      title: Draft: A31 GSI porting engine — intake, metadata and evidence hardening
+      state: open-draft
+      assessment: GSI/system-image tooling; not a complete ROM build
+  licensing:
+    mt6768_repository_spdx: NOASSERTION
+    policy: README license statements do not replace file-level license verification; no upstream code or proprietary binaries imported by this review
 
 release_gates:
   - device-specific-build-path-reviewed
@@ -65,8 +89,9 @@ automation_policy:
   automatic_release_publication: false
 
 # Review 2026-12-09:
-# MT6768 kit main is 85ec41e7a37b8770160f78b7ebb640df5126daea.
-# Compare a888e4d...85ec41e reports 3 commits ahead, 0 behind;
-# current changes are not evidence of a new A31 ROM target.
-# Samsung A31 kernel remains pinned at 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5.
+# UN1CA sixteen remains at 0c2ea1d; no verified A31 target was found.
+# MT6768 main remains at 85ec41e; its three commits after a888e4d are A41-only.
+# PR #19 is a proposed read-only Linux 6.6 inventory, not a completed port.
+# PR #12 is GSI/EROFS work and must not be treated as a full ROM builder.
+# Samsung A31 kernel branch head remains 7094c6dc.
 # No MIFASK kernel build, full ROM build, or physical boot is claimed.
