@@ -2,6 +2,7 @@
 """Fail-closed checks for pinned A31 bring-up documentation and stock defconfig."""
 from __future__ import annotations
 import argparse
+import re
 from pathlib import Path
 
 REQUIRED_README = (
@@ -21,11 +22,32 @@ REQUIRED_KERNEL_CONFIG = (
 def missing(text: str, required: tuple[str, ...]) -> list[str]:
     return [item for item in required if item not in text]
 
+def kernel_config_problems(config: str) -> list[str]:
+    """Require one unambiguous enabled assignment per safety-critical Kconfig key."""
+    assignments: dict[str, list[str]] = {}
+    for line in config.splitlines():
+        active = re.fullmatch(r"(CONFIG_[A-Z0-9_]+)=(.*)", line.strip())
+        disabled = re.fullmatch(r"# (CONFIG_[A-Z0-9_]+) is not set", line.strip())
+        if active:
+            assignments.setdefault(active.group(1), []).append(active.group(2))
+        elif disabled:
+            assignments.setdefault(disabled.group(1), []).append("<not set>")
+    problems = []
+    for requirement in REQUIRED_KERNEL_CONFIG:
+        key, expected = requirement.split("=", 1)
+        observed = assignments.get(key, [])
+        if observed != [expected]:
+            problems.append(
+                f"{key} must have exactly one active value {expected!r}; "
+                f"observed {observed if observed else 'no assignment'}"
+            )
+    return problems
+
 def audit(readme: str, facts: str, kernel_config: str) -> list[str]:
     problems = []
     problems.extend("README missing: " + x for x in missing(readme, REQUIRED_README))
     problems.extend("device facts missing: " + x for x in missing(facts, REQUIRED_FACTS))
-    problems.extend("stock a31_defconfig missing: " + x for x in missing(kernel_config, REQUIRED_KERNEL_CONFIG))
+    problems.extend("stock a31_defconfig invalid: " + x for x in kernel_config_problems(kernel_config))
     return problems
 
 def main() -> int:
