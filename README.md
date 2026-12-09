@@ -60,6 +60,8 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 35 — upstream One UI 8 bring-up and boot-chain evidence reconciliation — 9 December 2026](docs/ENGINEERING-RUN-35-UPSTREAM-BRINGUP-AND-BOOT-CHAIN-RECONCILIATION-2026-12-09.md)
+
 - [Engineering run 33 — upstream A31 S2MU106 DTBO preflight failure analysis — 9 December 2026](docs/ENGINEERING-RUN-33-UPSTREAM-DTBO-PREFLIGHT-FAILURE-2026-12-09.md)
 
 
