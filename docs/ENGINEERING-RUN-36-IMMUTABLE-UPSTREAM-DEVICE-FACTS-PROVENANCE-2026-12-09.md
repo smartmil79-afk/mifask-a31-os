@@ -52,3 +52,14 @@ The previous MIFASK head `2f20de5940b4b080d4a41a22d038df2e5941c16d` has complete
 ## Safety
 
 No proprietary firmware or personal data was committed. No flashing, partition formatting, bootloader changes, recovery modification or release publication was performed. The new check downloads only a bounded public documentation file from a pinned source revision.
+
+
+## CI failure found and corrected
+
+Validation run #228 (`48394237801`) executed the new check and failed at the immutable blob comparison. The job log showed that the GitHub web `/raw/` route returned content whose computed object hash was `b4a72bf1f7f96f054dc311a9b4b9445d70210d18`, not the pinned blob `872fb43f416dfe81a9d9768d851c378c73cfbd19`. The device contract and earlier source-pin step passed; later tests were skipped.
+
+The fetch URL was corrected to use the canonical `raw.githubusercontent.com/{owner}/{repo}/{commit}/{path}` endpoint. The Git blob implementation was also checked against the known Git object hash for the bytes `test\\n`, which is `9daeafb9864cf43055ae93beb0afd6c7d144bfa4`.
+
+Correction commit: `fdf05ebfacbd319769a5d98a174b9c0c3f85d40b`.
+
+A post-correction Actions run was not yet returned by the commit-to-run API at the time of this addendum. The new check remains unverified in CI until a run completes successfully.
