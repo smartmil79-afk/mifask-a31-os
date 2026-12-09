@@ -58,6 +58,7 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 22 — strict stock Kconfig audit — 9 December 2026](docs/ENGINEERING-RUN-22-STRICT-KCONFIG-AUDIT-2026-12-09.md)
 - [Engineering run 19 — immutable A31 Android 16 evidence audit — 9 December 2026](docs/ENGINEERING-RUN-19-IMMUTABLE-A31-ANDROID16-EVIDENCE-2026-12-09.md)
 
 - [Engineering run 18 — SDP and boot-chain evidence reconciliation — 9 December 2026](docs/ENGINEERING-RUN-18-SDP-AND-BOOT-CHAIN-EVIDENCE-2026-12-09.md)
