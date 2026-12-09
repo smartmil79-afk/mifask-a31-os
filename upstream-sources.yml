@@ -37,7 +37,8 @@ sources:
     reviewed_commit: 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
     role: stock-kernel-reference
     status: branch-head-verified-stock-build-not-demonstrated
-    notes: The branch head was independently checked on 2026-12-09 and still resolves to the reviewed commit. The actual a31_defconfig contains the reviewed SDP, fscrypt, MMC legacy crypto, inline-encryption and F2FS encryption settings; this is static config evidence only. The branch's .github/workflows/build-a31-kernel.yml is not an approved reproducible stock-baseline recipe: it defaults OpenELA and BPF patching on, permits skip_failed=true, clones an A31 source URL without pinning its commit, clones an A32 donor without a revision, heuristically selects a defconfig with an arbitrary first-file fallback, and packages an AnyKernel ZIP while disabling device checking. Treat its output as experimental kernel packaging, not a clean stock 4.14.186 build or full ROM.
+    notes: >-
+      The branch head was independently checked on 2026-12-09 and still resolves to the reviewed commit. The actual a31_defconfig contains the reviewed SDP, fscrypt, MMC legacy crypto, inline-encryption and F2FS encryption settings; this is static config evidence only. The branch workflow is not an approved reproducible stock-baseline recipe: it defaults OpenELA and BPF patching on, permits skip_failed=true, clones an A31 source URL without pinning its commit, clones an A32 donor without a revision, heuristically selects a defconfig with an arbitrary first-file fallback, and packages an AnyKernel ZIP while disabling device checking. Treat its output as experimental kernel packaging, not a clean stock 4.14.186 build or full ROM.
 
   - name: Historical Galaxy A31 LineageOS device tree
     repository: https://github.com/Galaxy-MT6768/android_device_samsung_a31
