@@ -2,56 +2,53 @@
 
 ## Decision: integration is blocked at the upstream target layer
 
-The A31-specific porting kit is relevant device research, but it is not itself a One UI ROM source tree. Its own getting-started guide describes three manually dispatched workflows: boot-log triage, GSI normalization/packaging, and kernel packaging. The GSI workflow packages an image supplied by the operator; it does not port or prove that the image boots.
+The A31-specific porting kit is relevant device research, but it is not itself a One UI ROM source tree. Its own getting-started guide describes manually dispatched workflows for boot-log triage, GSI normalization/packaging, and kernel packaging. The GSI workflow packages an image supplied by the operator; it does not port or prove that the image boots.
 
-The linked UN1CA source is a generic Samsung One UI build system. Its README describes a firmware base derived from Galaxy S22. The public UN1CA supported-device page currently lists Galaxy A52, A52s, A54, A71, A72, A73, M52 and S21 FE variants; SM-A315F is not listed. UN1CA's FAQ says devices not listed are unsupported.
-
-The MIFASK review queried the linked fork's sixteen branch for expected target/a31 configuration entry points (target.sh, config.sh, device.mk, README.md, and build.prop); each returned not found. This is not an exhaustive tree proof, but it provides no evidence of an A31 target configuration. The source must not be treated as an A31-ready build.
+The linked UN1CA source is a generic Samsung One UI build system. The reviewed `sixteen` branch does not expose a verified `target/a31` configuration. SM-A315F is not in the public supported-device list. Do not treat UN1CA as an A31-ready build.
 
 ## Relevant A31 technical baseline
 
-The porting kit documents:
-- Android 12 stock vendor baseline: A315FXXS5DXB1.
-- Stock kernel: Samsung 4.14.186.
-- A31 boot image header v2 and DT table / DTBO relationship.
-- F2FS, inline encryption, fscrypt and Samsung SDP keydata/keyrefuge requirements.
-- A 4.19.325 experimental kernel that reportedly boots briefly and then crashes in the thermal sysrst cooler; it is not a release candidate.
-- A 4.14.186 community kernel described by the kit as its working daily-driver reference. MIFASK has not independently reproduced those claims.
+- Device: Samsung SM-A315F, MT6768.
+- Recorded stock vendor baseline: A315FXXS5DXB1, Android 12.
+- Stock kernel reference: 4.14.186.
+- Historical A31 tree: Android 13 reference only; BoardConfig selects `a31_defconfig` and includes `vendor/samsung/a31/BoardConfigVendor.mk`.
+- Historical proprietary-files manifest identifies A315FXXU1DVG8, which does not match DXB1. It is not an approved DXB1 extraction recipe.
+- Upstream notes describe boot image header v2 and DT table/DTBO relationship; exact target firmware images must be inspected before asserting boot metadata.
+- The 4.19.325 experimental kernel has unresolved thermal sysrst cooler instability and is not a release candidate.
 
-These upstream details are leads and must be checked against exact device images and logs. Do not infer compatibility from a successful compile.
+## Important static encryption evidence — 9 December 2026
 
-## Work completed in MIFASK
+The pinned stock kernel `a31_defconfig` contains F2FS, fscrypt, inline encryption, block inline encryption and generic TEE configuration. It has `CONFIG_DM_DEFAULT_KEY` disabled and `CONFIG_TEEGRIS_TEE_SUPPORT` disabled.
 
-- Confirmed the device profile and recorded the stock baseline supplied by the user.
-- Pinned upstream repositories and commits in upstream-sources.yml.
-- Reviewed the A31 kit's own build workflow descriptions and hardware compatibility notes.
-- Confirmed the generic UN1CA branch does not currently expose the expected A31 target configuration files.
-- Added an automated source-readiness gate so future changes can detect when an A31 target directory appears.
+These are configuration observations only. They do not establish runtime Samsung SDP keydata/keyrefuge compatibility, preservation of existing encrypted userdata, or successful access to user data after an OS change. Generic `CONFIG_TEE` must not be treated as proof of TEEgris support. Do not enable DM default-key or alter fstab without matching stock firmware and runtime evidence.
+
+## Cross-variant vendor warning — 9 December 2026
+
+Open draft PR #13 in the MT6768 porting kit reports that an image labelled SM-A315F has `vendor_dlkm` and `odm_dlkm` fingerprints identifying SM-A315G. Treat those modules as cross-variant and high risk. Do not use them as A315F donors. The PR's System EROFS build and static audits do not constitute a physical A315F boot result; the PR remains draft and explicitly lists runtime compatibility and hardware validation as unresolved.
 
 ## Work required before an Android 16 ROM build
 
-1. Obtain a lawful, exact SM-A315F stock firmware baseline for the user's CSC and record hashes/partition metadata locally. Proprietary images must not be committed to the public repository.
-2. Complete a file-level review of the UN1CA source branch and determine whether a separate, maintained A31 target configuration exists outside the generic fork.
-3. If no maintained target exists, implement the A31 target integration from verified device data: firmware source mapping, partition layout, product properties, CSC, kernel/DTB/DTBO assumptions, vendor interfaces, SELinux and required proprietary components.
-4. Resolve the Android 16 userspace/vendor compatibility design while preserving encryption and stock vendor behaviour. The porting kit's assertions are not substitutes for testing.
-5. Only then add a build workflow that produces a candidate artifact with source provenance, logs and SHA-256. Keep flashing and release publication disabled.
-6. Physical validation must be done on the exact SM-A315F before the artifact can be called bootable or daily-driver ready.
+1. Obtain the lawful, exact SM-A315F stock AP package for the user's CSC and verify its bytes locally. External artifact metadata is not local image inspection.
+2. Inspect boot header, kernel/ramdisk, DTB/DTBO, vbmeta/AVB, super and partition metadata.
+3. Reconcile DXB1 Vendor/ODM files with the historical DVG8 proprietary manifest using exact file-level provenance; do not copy unverified blobs.
+4. Complete Android 16 userspace/vendor compatibility design, including VNDK, VINTF, SELinux, kernel interfaces and proprietary dependencies.
+5. Preserve and validate F2FS, fscrypt, inline encryption and Samsung SDP semantics; static Kconfig checks are not runtime proof.
+6. Review all source and binary redistribution licenses.
+7. Only then create a reproducible build pipeline that records exact source SHAs, toolchain digests, logs and artifact hashes.
+8. Require physical validation on the exact SM-A315F before any bootability or release claim.
 
 ## Current status
 
-- A31-specific ROM source tree integrated: no.
-- UN1CA A31 target config verified: no.
+- A31-specific Android 16 ROM target integrated: no.
+- UN1CA A31 target verified: no.
+- Exact DXB1 AP/Vendor bytes locally inspected: no.
+- Reproducible stock kernel build demonstrated: no.
 - Android 16 ROM build executed: no.
 - ROM image produced: no.
-- Device boot tested: no.
-- Safe next action: obtain and review the complete target/source configuration and implement the missing device integration; do not launch a generic UN1CA build.
+- Physical SM-A315F boot tested: no.
 
-## Evidence clarification — 9 December 2026
+Safe next action: obtain the authorized exact stock AP firmware package and CSC evidence for read-only inspection. Keep proprietary images outside the public repository.
 
-The target contract now records external upstream artifact identifiers and SHA-256 metadata for the reported DXB1 AP/Vendor baseline. This is provenance metadata only: the exact authorized package bytes have not been retrieved into the MIFASK analysis workspace and independently re-hashed there. Do not describe the firmware as locally acquired or image-inspected until that step is completed.
+See [Engineering run 17 — encryption configuration and donor compatibility review](ENGINEERING-RUN-17-ENCRYPTION-AND-DONOR-COMPATIBILITY-2026-12-09.md).
 
-The pinned stock kernel defconfig has also been inspected for F2FS encryption, inline block encryption and Samsung SDP configuration symbols. Those static settings do not prove runtime encryption, SDP key compatibility, SELinux enforcing state, or successful access to existing encrypted userdata.
-
-The latest confirmed MIFASK validation is run 48169303442 (#129), conclusion success. It ran metadata/contract checks, regression tests and the pinned SELinux source audit. It produced no artifacts and was not a kernel or ROM build.
-
-See [Engineering run 16 — firmware provenance and CI evidence reconciliation](ENGINEERING-RUN-16-FIRMWARE-PROVENANCE-RECONCILIATION-2026-12-09.md) for exact source revisions, CI steps and remaining evidence requirements.
+No flashing, partition formatting, bootloader or recovery modification, or release publication is enabled.
