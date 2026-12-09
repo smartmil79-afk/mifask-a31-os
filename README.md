@@ -60,6 +60,9 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 26 — YAML CI failure triage and repair — 9 December 2026](docs/ENGINEERING-RUN-26-YAML-CI-FAILURE-REPAIR-2026-12-09.md)
+
+
 - [Engineering run 24 — upstream work-item and license reconciliation — 9 December 2026](docs/ENGINEERING-RUN-24-UPSTREAM-WORK-ITEM-AND-LICENSE-RECONCILIATION-2026-12-09.md)
 
 - [Engineering run 23 — upstream head reconciliation and build gates — 9 December 2026](docs/ENGINEERING-RUN-23-UPSTREAM-HEAD-RECONCILIATION-2026-12-09.md)
