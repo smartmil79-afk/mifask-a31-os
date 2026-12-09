@@ -54,3 +54,9 @@ No kernel compilation, complete Android 16 build, or physical boot is claimed. N
 A fresh upstream pull-request listing showed PR #19 had advanced from the previously recorded head to `7024b17fdee22f0c1129e5dd93e0e259f286eb89` (still open and draft). The MIFASK manifest was updated to this exact head. The A31 stock-kernel branch was also rechecked through the GitHub branch endpoint and still resolves to `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`.
 
 The live MIFASK Actions list showed validation runs 201 and 202 in progress and run 203 queued at inspection time. Run 200 was independently inspected: all seven substantive steps succeeded and the run had no artifacts. No build result is inferred from these validation workflows.
+
+## CI repair during this run
+
+The first manifest correction introduced an unquoted colon inside a YAML plain scalar (`paths:` in the prose note). GitHub Actions runs 201, 202 and 203 failed at YAML parsing on line 32 before target tests could execute. Their job logs were inspected and all showed the same PyYAML `ScannerError`. This was a documentation/manifest syntax regression, not a device or kernel test failure.
+
+The note has now been converted to a folded YAML block scalar, and the PR #19 head refresh was retained. Commit `9acfc67025a4b50ac45bf6d30523a96a3bb7c756` contains the correction. Fresh validation runs triggered by this correction were queued/in progress at the end of this run; they are not yet claimed as passing.
