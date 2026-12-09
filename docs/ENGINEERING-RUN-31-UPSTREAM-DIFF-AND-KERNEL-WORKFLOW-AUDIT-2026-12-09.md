@@ -1,0 +1,50 @@
+# Engineering Run 31 — upstream diff and kernel workflow audit
+
+Date: 2026-12-09
+
+## Repository state
+
+- MIFASK repository: `smartmil79-afk/mifask-a31-os`, default branch `main`.
+- No open MIFASK issues or pull requests were returned by GitHub search.
+- Latest observed MIFASK commit before this report: `74a10582272a6a3cab388c8bc10a6c7fdffb72e0`.
+- Main validation run 200 (`48320337439`) completed successfully. All seven substantive validation steps passed. It produced no workflow artifacts. This is static validation, not a kernel or ROM build.
+
+## Corrected upstream comparison
+
+GitHub's compare endpoint for the MT6768 porting kit, base `a888e4d0aea9d54e93e79c9132f1461596914f3c` to `main`, returned:
+
+- ahead: 8
+- behind: 0
+- changed paths in the response: exactly two
+  - `.github/workflows/build-kernel.yml`: 155 additions, 51 deletions
+  - `README.md`: 5 additions
+
+Earlier MIFASK notes said that all intervening commits modified only the workflow. That wording was inaccurate: the compare response summarizes two changed paths, and the latest head commit itself is README-only. The manifest has been corrected.
+
+## Samsung kernel workflow audit
+
+Inspected `Mouhamad10/SM-A315F`, branch `A315FXXS5DXB1`, file `.github/workflows/build-a31-kernel.yml`, blob `936b24a9bf009bb958f48f9dfc2e5e0a1e0ca72e`.
+
+The workflow is not an approved reproducible stock-kernel recipe because it:
+- clones the A31 and A32 repositories without immutable commit IDs;
+- downloads Clang 14 from a release URL without verifying a pinned checksum;
+- enables OpenELA and BPF patching by default;
+- permits failed patches to be skipped;
+- infers the donor base commit using message heuristics;
+- falls back to the first available defconfig if no A31 config is found;
+- packages an AnyKernel ZIP and disables its device check.
+
+These findings confirm the prior disqualification. Do not run this workflow as the MIFASK stock baseline and do not treat its ZIP as a ROM.
+
+## Safety and integration status
+
+The stock `a31_defconfig` remains an evidence reference, not a production-ready config. It includes `CONFIG_ALWAYS_PERMISSIVE=y`; static CI does not prove runtime SELinux enforcing. Preserve SDP and encrypted userdata while separately proving a production enforcement build. The DXB1 AP/CSC images are still required for read-only boot/DTB/DTBO/vbmeta/partition and proprietary dependency inspection. No proprietary files were added.
+
+No kernel compilation, complete Android 16 build, or physical boot is claimed. No flashing, partition writes, recovery changes, bootloader changes, or release publication were performed.
+
+## Next work
+
+1. Obtain the authorized SM-A315F DXB1 AP and CSC evidence.
+2. Establish image-derived partition, boot header, DTB/DTBO and AVB metadata.
+3. Define a clean kernel build with immutable source/toolchain hashes and exact `a31_defconfig`, only after the recipe is independently validated.
+4. Resolve production SELinux enforcement without breaking Samsung SDP or vendor ABI compatibility.
