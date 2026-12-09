@@ -26,6 +26,21 @@ These are configuration observations only. They do not establish runtime Samsung
 
 Open draft PR #13 in the MT6768 porting kit reports that an image labelled SM-A315F has `vendor_dlkm` and `odm_dlkm` fingerprints identifying SM-A315G. Treat those modules as cross-variant and high risk. Do not use them as A315F donors. The PR's System EROFS build and static audits do not constitute a physical A315F boot result; the PR remains draft and explicitly lists runtime compatibility and hardware validation as unresolved.
 
+## Additional upstream A31 bring-up evidence — 9 December 2026
+
+A fresh review of the MT6768 porting-kit README and its `docs/01-device-facts.md` on the `main` branch adds device-specific information that should not be conflated with the older LineageOS tree or generic GSI workflow:
+
+- The kit maintainer describes historical One UI 8 / Android 16 bring-up on the stock Android 12 A315FXXS5DXB1 vendor. This is meaningful upstream bring-up evidence, but the README does not by itself provide MIFASK with an independently reproduced, immutable end-to-end ROM build recipe or a physical validation record.
+- The same README describes its GSI Port Engine as a separate system-image-only pipeline. Its EROFS artifacts are not full firmware packages and are not evidence of an A31 physical boot.
+- The kit's 29-patch 4.19.325-cip kernel stack is based on a separate Xiaomi `fire` source tree. It must not be transplanted onto the Samsung stock 4.14.186 baseline. The stock Samsung kernel and experimental 4.19 port are distinct engineering tracks.
+- The kit's device-facts document reports Android boot header v2, 2048-byte pages, an Android DT table in boot and a separate dtbo partition. It also reports a stock DTB/DTBO symbol relationship. These are upstream-documented facts, not yet independently confirmed by MIFASK from locally acquired DXB1 AP bytes.
+- The same document reports /data as F2FS with inlinecrypt and AES-256-XTS/AES-256-CTS v1 file encryption, plus Samsung SDP partitions /keydata and /keyrefuge. It lists `CONFIG_MMC_CRYPTO_LEGACY`, `CONFIG_FSCRYPT_SDP`, `CONFIG_SDP`, and `CONFIG_FS_ENCRYPTION_INLINE_CRYPT` as kernel requirements.
+- The pinned Samsung defconfig was checked directly at commit `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`: `CONFIG_MMC_CRYPTO_LEGACY=y`, `CONFIG_FSCRYPT_SDP=y`, `CONFIG_SDP=y`, `CONFIG_BLK_INLINE_ENCRYPTION=y`, `CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y`, and F2FS encryption are present. `CONFIG_TEE=y` is present, while `CONFIG_TEEGRIS_TEE_SUPPORT` is disabled. The porting kit identifies the A31 TEE as Trustonic TEE 410 (t-base), so generic TEE and TEEgris must not be treated as equivalent.
+
+MIFASK has strengthened its static defconfig auditor to require `CONFIG_FSCRYPT_SDP` and `CONFIG_MMC_CRYPTO_LEGACY` in addition to the existing F2FS, fscrypt and inline-encryption checks. The audit remains static: it does not prove the Trustonic service chain, key migration, runtime SDP behavior, or preservation of existing encrypted userdata.
+
+The UN1CA branch inspection still finds no expected `target/a31` directory and the public supported-device list does not list SM-A315F. This narrow finding does not negate the porting-kit maintainer's report of historical One UI 8 bring-up; it means MIFASK has not yet verified a reusable, complete target/build recipe within the reviewed UN1CA branch.
+
 ## Work required before an Android 16 ROM build
 
 1. Obtain the lawful, exact SM-A315F stock AP package for the user's CSC and verify its bytes locally. External artifact metadata is not local image inspection.
