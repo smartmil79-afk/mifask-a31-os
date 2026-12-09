@@ -61,7 +61,10 @@ upstream_review:
       pull_request: 19
       title: "A31 Linux 6.6 source preflight"
       state: open-draft
-      assessment: read-only source inventory and config preflight; not a kernel build, port, or flashable artifact
+      head_branch: a31-6.6-bringup
+      reviewed_head: 3070cd61e80a8ebd1cfca42ac62313a718263d19
+      latest_status: no-commit-status-checks-reported-at-review
+      assessment: read-only four-source inventory and native eBPF/source-overlay preflight; upstream report says stage 0 provenance complete, but stages 1-6 remain porting work. The 6.6 source set lacks A31 board DTS, S2MU106 PMIC/charger/USB, Samsung panel, touch driver and boot integration. Not a kernel build, port, or flashable artifact
     - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
       pull_request: 12
       title: "Draft: A31 GSI porting engine — intake, metadata and evidence hardening"
@@ -95,3 +98,5 @@ automation_policy:
 # PR #12 is GSI/EROFS work and must not be treated as a full ROM builder.
 # Samsung A31 kernel branch head remains 7094c6dc.
 # No MIFASK kernel build, full ROM build, or physical boot is claimed.
+# PR #19 remains an open draft at head 3070cd61e80a8ebd1cfca42ac62313a718263d19; its head status endpoint reported zero commit statuses at review time.
+# Its own bring-up plan marks only source provenance (stage 0) complete. A31 DTS, S2MU106 power/USB, Samsung display/touch and boot integration remain unstarted or blocked; no 6.6 kernel build is claimed.
