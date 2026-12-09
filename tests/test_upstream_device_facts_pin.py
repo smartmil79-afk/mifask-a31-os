@@ -9,7 +9,7 @@ class UpstreamDeviceFactsPinTests(unittest.TestCase):
         ).encode()
 
     def test_git_blob_hash_matches_git_object_format(self):
-        self.assertEqual(git_blob_sha1(b"test\\n"), "9daeafb9864cf43055ae93beb0afd6c7d144bfa4")
+        self.assertEqual(git_blob_sha1(b"test\n"), "9daeafb9864cf43055ae93beb0afd6c7d144bfa4")
         self.assertEqual(len(git_blob_sha1(self.data)), 40)
         self.assertEqual(audit_bytes(self.data, git_blob_sha1(self.data)), [])
 
