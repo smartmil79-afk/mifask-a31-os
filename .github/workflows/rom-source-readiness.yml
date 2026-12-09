@@ -45,7 +45,19 @@ jobs:
           # Keep the A31 Android 16 bring-up evidence separate from the newer
           # A41-only main-branch delta. This immutable snapshot is documented
           # in upstream-sources.yml as the A31 evidence revision.
-          A31_EVIDENCE_SHA="a888e4d0aea9d54e93e79c9132f1461596914f3c"
+          A31_EVIDENCE_SHA="$(python - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path("upstream-sources.yml").read_text()
+          block = re.search(r"(?ms)^  - name: MT6768 Galaxy A31 porting kit\\n(.*?)(?=^  - name: |\\Z)", text)
+          if not block:
+              raise SystemExit("A31 porting-kit manifest entry missing")
+          match = re.search(r"(?m)^    a31_android16_evidence_commit: ([0-9a-f]{40})$", block.group(1))
+          if not match:
+              raise SystemExit("full immutable A31 evidence commit missing from manifest")
+          print(match.group(1))
+          PY
+          )"
           git -C upstream-a31-kit fetch origin "$A31_EVIDENCE_SHA" --depth=1
           mkdir -p upstream-a31-evidence
           git -C upstream-a31-kit archive "$A31_EVIDENCE_SHA" README.md docs/01-device-facts.md | tar -x -C upstream-a31-evidence
