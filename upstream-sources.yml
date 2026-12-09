@@ -59,12 +59,12 @@ upstream_review:
   open_work_items:
     - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
       pull_request: 19
-      title: A31 Linux 6.6 source preflight
+      title: "A31 Linux 6.6 source preflight"
       state: open-draft
       assessment: read-only source inventory and config preflight; not a kernel build, port, or flashable artifact
     - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
       pull_request: 12
-      title: Draft: A31 GSI porting engine — intake, metadata and evidence hardening
+      title: "Draft: A31 GSI porting engine — intake, metadata and evidence hardening"
       state: open-draft
       assessment: GSI/system-image tooling; not a complete ROM build
   licensing:
