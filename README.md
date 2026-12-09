@@ -60,6 +60,8 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 32 — exact stock SELinux configuration and production build-gate reconciliation — 9 December 2026](docs/ENGINEERING-RUN-32-EXACT-STOCK-SELINUX-CONFIG-RECONCILIATION-2026-12-09.md)
+
 - [Engineering run 30 — fail-closed duplicate Kconfig assignments — 9 December 2026](docs/ENGINEERING-RUN-30-KCONFIG-DUPLICATE-ASSIGNMENT-GATE-2026-12-09.md)
 
 - [Engineering run 29 — stock SELinux defconfig release blocker — 9 December 2026](docs/ENGINEERING-RUN-29-STOCK-SELINUX-DEFCONFIG-BLOCKER-2026-12-09.md)
