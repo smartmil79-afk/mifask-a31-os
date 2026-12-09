@@ -26,6 +26,8 @@ sources:
     branch: main
     reviewed_commit: 769aea445c5653e62e76b90d3153b6b1b1159a2a
     a31_android16_evidence_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
+    device_facts_path: docs/01-device-facts.md
+    device_facts_blob_sha: 872fb43f416dfe81a9d9768d851c378c73cfbd19
     role: device-specific-bringup-reference
     status: historical-a31-android16-bringup-reported-on-stock-dxb1-vendor-independent-reproduction-and-recipe-pending
     license: GitHub repository metadata reports NOASSERTION; README states kernel patches are GPL-2.0 and scripts/docs are as-is. Verify per-file and dependency licensing before reuse.
