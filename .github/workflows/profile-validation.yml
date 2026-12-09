@@ -83,6 +83,28 @@ jobs:
         run: |
           python -m unittest tests/test_a31_defconfig_audit.py tests/test_selinux_enforcement_makefile.py tests/test_upstream_readiness_audit.py -v
 
+      - name: Audit pinned Samsung A31 storage and SDP defconfig
+        shell: bash
+        run: |
+          set -euo pipefail
+          readarray -t KERNEL_SOURCE < <(python - <<'PY'
+          import yaml
+          data = yaml.safe_load(open("upstream-sources.yml", encoding="utf-8"))
+          item = next(s for s in data["sources"] if s["name"] == "Samsung Galaxy A31 kernel")
+          print(item["repository"])
+          print(item["reviewed_commit"])
+          PY
+          )
+          KERNEL_REPO="${KERNEL_SOURCE[0]}"
+          KERNEL_SHA="${KERNEL_SOURCE[1]}"
+          git init upstream-kernel
+          git -C upstream-kernel remote add origin "$KERNEL_REPO"
+          git -C upstream-kernel fetch --depth=1 origin "$KERNEL_SHA"
+          git -C upstream-kernel checkout --detach FETCH_HEAD
+          test "$(git -C upstream-kernel rev-parse HEAD)" = "$KERNEL_SHA"
+          python tools/audit_a31_defconfig.py --enforce upstream-kernel/arch/arm64/configs/a31_defconfig
+          echo "PASS: pinned A31 defconfig includes SDP, fscrypt-SDP and legacy MMC crypto prerequisites."
+
       - name: Audit pinned Samsung SELinux production-enforcement source gate
         shell: bash
         run: |
