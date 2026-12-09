@@ -15,7 +15,7 @@ Android 16 / One UI 8 research and device-integration project for Samsung Galaxy
 
 ## Current development status
 
-The A31-specific porting kit is a useful device-specific reference, but its documented GSI and kernel workflows do not build a complete One UI ROM. The linked UN1CA branch does not currently expose the expected target/a31 device configuration, and the public supported-device list does not list SM-A315F. The ROM integration is therefore blocked until a verified A31 target configuration is available or implemented.
+The A31-specific porting kit is more than a generic MT6768 reference: its maintainer describes historical One UI 8 / Android 16 bring-up on the stock A315FXXS5DXB1 vendor. Its current GSI Port Engine remains a separate system-image-only workflow and does not produce a complete ROM. The reviewed UN1CA `sixteen` branch still has no expected `target/a31` directory and its public supported-device list does not list SM-A315F. MIFASK has not yet independently reproduced the upstream One UI 8 bring-up or verified a complete, immutable and license-reviewed end-to-end build recipe. See the updated ROM integration readiness report for the distinction and exact prerequisites.
 
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
 - [Engineering run 11 — strict upstream revision validation — 8 December 2026](docs/ENGINEERING-RUN-11-STRICT-REVISION-VALIDATION-2026-12-08.md)
