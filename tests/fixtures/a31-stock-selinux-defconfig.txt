@@ -1,0 +1,9 @@
+# Evidence excerpt from Mouhamad10/SM-A315F@7094c6dc05cfe30576d0f01bf0109bcc1c369ed5
+# arch/arm64/configs/a31_defconfig; read-only excerpt, not a build input.
+CONFIG_SECURITY_SELINUX=y
+CONFIG_SECURITY_SELINUX_DEVELOP=y
+CONFIG_DEFAULT_SECURITY_SELINUX=y
+CONFIG_DEFAULT_SECURITY="selinux"
+CONFIG_SDP=y
+# CONFIG_ALWAYS_ENFORCE is not set
+CONFIG_ALWAYS_PERMISSIVE=y
