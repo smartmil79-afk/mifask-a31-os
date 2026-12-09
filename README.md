@@ -60,6 +60,8 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 29 — stock SELinux defconfig release blocker — 9 December 2026](docs/ENGINEERING-RUN-29-STOCK-SELINUX-DEFCONFIG-BLOCKER-2026-12-09.md)
+
 - [Engineering run 27 — vendor provenance and cross-variant compatibility gate — 9 December 2026](docs/ENGINEERING-RUN-27-VENDOR-PROVENANCE-AND-COMPATIBILITY-GATE-2026-12-09.md)
 
 - [Engineering run 26 — YAML CI failure triage and repair — 9 December 2026](docs/ENGINEERING-RUN-26-YAML-CI-FAILURE-REPAIR-2026-12-09.md)
