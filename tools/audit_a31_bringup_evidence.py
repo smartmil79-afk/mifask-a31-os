@@ -36,7 +36,7 @@ def main() -> int:
     a = p.parse_args()
     problems = audit(Path(a.readme).read_text(), Path(a.device_facts).read_text(), Path(a.kernel_config).read_text())
     if problems:
-        raise SystemExit("A31 bring-up evidence audit FAILED:\\n- " + "\\n- ".join(problems))
+        raise SystemExit("A31 bring-up evidence audit FAILED:\n- " + "\n- ".join(problems))
     print("PASS: pinned A31 documentation and stock a31_defconfig contain required device, boot and encryption evidence.")
     print("NOTE: static source checks do not prove a reproducible build, runtime SDP/key handling, or physical boot.")
     return 0
