@@ -50,7 +50,11 @@ def main() -> int:
         parser.error("reviewed_commit must be a full immutable Git SHA")
     if not path or path.startswith("/") or ".." in Path(path).parts:
         parser.error("device_facts_path must be a safe repository-relative path")
-    url = f"{source['repository'].rstrip('/')}/raw/{commit}/{path}"
+    repository = source["repository"].rstrip("/")
+    if not repository.startswith("https://github.com/"):
+        parser.error("device-facts source must use the canonical GitHub repository URL")
+    raw_repository = repository.replace("https://github.com/", "https://raw.githubusercontent.com/", 1)
+    url = f"{raw_repository}/{commit}/{path}"
     request = Request(url, headers={"User-Agent": "MIFASK-A31-evidence-audit/1.0"})
     with urlopen(request, timeout=30) as response:
         data = response.read(2_000_001)
