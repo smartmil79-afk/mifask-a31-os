@@ -98,25 +98,16 @@ automation_policy:
   automatic_flashing: false
   automatic_release_publication: false
 
-# Review 2026-12-09:
-# UN1CA sixteen remains at 0c2ea1d; no verified A31 target was found.
-# MT6768 main remains at 85ec41e; its three commits after a888e4d are A41-only.
-# PR #19 is a proposed read-only Linux 6.6 inventory, not a completed port.
-# PR #12 is GSI/EROFS work and must not be treated as a full ROM builder.
-# Samsung A31 kernel branch head remains 7094c6dc.
-# No MIFASK kernel build, full ROM build, or physical boot is claimed.
-# PR #19 remains an open draft at head 3070cd61e80a8ebd1cfca42ac62313a718263d19; its head status endpoint reported zero commit statuses at review time.
-# Its own bring-up plan marks only source provenance (stage 0) complete. A31 DTS, S2MU106 power/USB, Samsung display/touch and boot integration remain unstarted or blocked; no 6.6 kernel build is claimed.
-\n# Review 2026-12-09: current MT6768 main head 7690426b is five commits beyond the immutable A31 evidence; compare shows all five changes confined to the A41-oriented build-kernel workflow.\n# PR13 reports A315G module fingerprints in an A315F-labelled system image and an SDK37/VNDK31 gap; MIFASK forbids donor reuse and treats the report as unverified until local AP/Vendor bytes are inspected.\n
-# Review 2026-12-09 13:07 +0100: MT6768 main advanced to 769aea445c5653e62e76b90d3153b6b1b1159a2a (8 commits ahead of immutable A31 evidence, 0 behind). Latest commit documents A41 checkpoint recovery and unresolved compatibility blockers; not an A31 ROM integration.
 
-
-# Review 2026-12-09 14:07 +0100: direct read of the pinned SM-A315F
-# arch/arm64/configs/a31_defconfig confirms CONFIG_ALWAYS_PERMISSIVE=y
-# and CONFIG_SECURITY_SELINUX_DEVELOP=y alongside CONFIG_SDP=y. The
-# existing auditor reports these as a BLOCKER and REVIEW respectively,
-# but its default evidence-collection mode exits successfully. Therefore
-# a green metadata/crypto audit is NOT a secure-release approval. Keep
-# the stock config immutable; any future production config requires a
-# separate reviewed build recipe proving ALWAYS_ENFORCE and runtime
-# enforcing state without weakening SDP or encrypted-data support.
+# Review 2026-12-09 14:07 +0100:
+# UN1CA sixteen remains pinned at 0c2ea1d; no verified A31 target is present.
+# MT6768 main is pinned at 769aea445c5653e62e76b90d3153b6b1b1159a2a.
+# Comparing immutable A31 evidence a888e4d to main shows 8 commits ahead,
+# 0 behind; the current head commit changes README only and documents A41
+# checkpoint recovery, failed compilation and unresolved USB-PD/vendor API
+# blockers. It is not A31 device integration or a bootable kernel result.
+# The A31 stock defconfig has CONFIG_ALWAYS_PERMISSIVE=y and
+# CONFIG_SECURITY_SELINUX_DEVELOP=y. The read-only auditor reports BLOCKER
+# and REVIEW respectively; successful evidence-collection CI is not a
+# secure-release approval. Keep stock source unchanged pending a separately
+# reviewed production build configuration and exact-device validation.
