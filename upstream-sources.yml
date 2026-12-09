@@ -30,7 +30,7 @@ sources:
     status: current-head-reviewed-a41-kernel-workflow-delta-a31-evidence-pinned-not-rom-builder
     license: GitHub repository metadata reports NOASSERTION; README states kernel patches are GPL-2.0 and scripts/docs are as-is. Verify per-file and dependency licensing before reuse.
     notes: >-
-      The current main head was independently checked on 2026-12-09 at 769aea445c5653e62e76b90d3153b6b1b1159a2a. GitHub compare API on 2026-12-09 reports 8 commits ahead and 0 behind. Its returned changed-file summary contains exactly two paths: .github/workflows/build-kernel.yml (155 additions, 51 deletions) and README.md (5 additions). The current head commit is a README-only update documenting A41 checkpoint recovery and unresolved build issues. The workflow change is not A31 target integration; inspect its pinned content before reuse. The workflow defaults to an A41 kernel/ref and a41_defconfig; its A31 patch step is explicitly disabled. Open draft PR #19 proposes a separate read-only Linux 6.6 source inventory/preflight, not a completed 6.6 port or ROM build. Open draft PR #12 continues GSI/EROFS forensic work; it remains system-image/GSI scope. Open draft PR #13 reports an SM-A315F-labelled Lumi system image whose vendor_dlkm and odm_dlkm fingerprints identify SM-A315G; it also reports System SDK 37 against Vendor VNDK 31, with a VNDK 31 APEX present but ELF namespace/runtime compatibility unresolved. Treat these as upstream report findings, not MIFASK local byte verification; do not reuse the cross-variant modules. PR #14 remains draft SELinux/target-kernel compatibility work. The README describes historical One UI 8 bring-up using stock DXB1 Vendor, but MIFASK has not independently reproduced it. Retain A31 facts at the immutable evidence commit. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
+      Current main head checked 2026-12-09: 769aea445c5653e62e76b90d3153b6b1b1159a2a. Compare against immutable A31 evidence reports 8 ahead/0 behind and two changed paths (kernel workflow and README); current head commit is README-only A41 checkpoint documentation. PR #19 head 7024b17fdee22f0c1129e5dd93e0e259f286eb89 was inspected with its actual Actions job log: run 48323323738 failed at step "Compile A31 S2MU106 MFD DTBO" with dtc syntax error at line 7 of kernel/a31-6.6/dts/a31-s2mu106-mfd.dts. The file contains a C-preprocessor #include of dt-bindings/pinctrl/mt6768-pinfunc.h; invoking dtc directly does not expand that directive. Prior steps passed, including a separate minimal DTBO seed compile, but the S2MU106 overlay did not compile and later staging/inventory steps were skipped; no artifact was uploaded. Likely remediation is an explicit cpp preprocessing stage with the correct source include paths and deterministic flags before dtc, followed by decompile/overlay validation. This is a diagnosed upstream failure, not an MIFASK code change or successful A31 DTBO. PR #19 remains draft/read-only preflight; stages 1-6 remain porting work. PR #12 is GSI/EROFS tooling, not a complete ROM. PR #13 reports cross-variant SM-A315G vendor_dlkm/odm_dlkm despite an A315F image label and unresolved SDK/VNDK runtime compatibility; never reuse those modules. PR #14 remains draft SELinux compatibility work. Upstream porting-kit open work items include PRs #19, #18, #17, #14, #13, #12, #7 and #2. Treat upstream reports as evidence, not local byte verification. No A31 full-ROM build or physical boot is established.
 
   - name: Samsung Galaxy A31 kernel
     repository: https://github.com/Mouhamad10/SM-A315F
@@ -39,7 +39,7 @@ sources:
     role: stock-kernel-reference
     status: branch-head-verified-stock-build-not-demonstrated
     notes: >-
-      The branch head was independently checked on 2026-12-09 and still resolves to the reviewed commit. The actual a31_defconfig contains the reviewed SDP, fscrypt, MMC legacy crypto, inline-encryption and F2FS encryption settings; this is static config evidence only. The branch workflow is not an approved reproducible stock-baseline recipe: it defaults OpenELA and BPF patching on, permits skip_failed=true, clones an A31 source URL without pinning its commit, clones an A32 donor without a revision, heuristically selects a defconfig with an arbitrary first-file fallback, and packages an AnyKernel ZIP while disabling device checking. Treat its output as experimental kernel packaging, not a clean stock 4.14.186 build or full ROM.
+      Branch head still resolves to the reviewed commit. Actual a31_defconfig has SDP/fscrypt/inline-encryption/F2FS settings but also CONFIG_ALWAYS_PERMISSIVE=y and CONFIG_SECURITY_SELINUX_DEVELOP=y; static evidence only and a release blocker. Existing workflow is not reproducible: unpinned A31/A32 clones and compiler download, OpenELA/BPF patches default on, failed patches may be skipped, heuristic base/defconfig selection, AnyKernel ZIP and device check disabled. Not approved as stock 4.14.186 recipe.
 
   - name: Historical Galaxy A31 LineageOS device tree
     repository: https://github.com/Galaxy-MT6768/android_device_samsung_a31
@@ -48,7 +48,7 @@ sources:
     role: historical-device-tree-reference-only
     status: android-13-reference-proprietary-blob-baseline-mismatch
     license: Apache-2.0 for reviewed product/board makefiles; proprietary blobs are separately licensed and not redistributed
-    notes: BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. The proprietary-files.txt header identifies unpinned blobs from A315FXXU1DVG8, which does not match MIFASK's reported A315FXXS5DXB1 baseline. Do not use this blob list as a DXB1 extraction recipe without exact image-level comparison.
+    notes: BoardConfig selects a31_defconfig and requires vendor/samsung/a31/BoardConfigVendor.mk. proprietary-files.txt identifies A315FXXU1DVG8 blobs, not the reported DXB1 baseline. Not a DXB1 extraction recipe.
 
 upstream_review:
   reviewed_date: "2026-12-09"
@@ -57,30 +57,23 @@ upstream_review:
     base: a888e4d0aea9d54e93e79c9132f1461596914f3c
     ahead_by: 8
     behind_by: 0
-    assessment: the eight-commit delta includes A41 kernel-workflow changes and A41 checkpoint-recovery documentation; no A31 target integration change identified
+    assessment: A41 workflow and README delta; no A31 target integration
+  latest_pr19_failure:
+    head: 7024b17fdee22f0c1129e5dd93e0e259f286eb89
+    run_id: 48323323738
+    job_id: 148371526591
+    failed_step: Compile A31 S2MU106 MFD DTBO
+    reason: dtc was invoked directly on DTS containing a C-preprocessor include; syntax error at line 7
+    downstream_steps: skipped
+    artifact_uploaded: false
+    assessment: S2MU106 overlay compilation not demonstrated; investigate cpp preprocessing before dtc
   open_work_items:
     - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-      pull_request: 19
-      title: "A31 Linux 6.6 source preflight"
-      state: open-draft
-      head_branch: a31-6.6-bringup
-      reviewed_head: 7024b17fdee22f0c1129e5dd93e0e259f286eb89
-      latest_status: no-commit-status-checks-reported-at-review
-      assessment: read-only four-source inventory and native eBPF/source-overlay preflight; upstream report says stage 0 provenance complete, but stages 1-6 remain porting work. The 6.6 source set lacks A31 board DTS, S2MU106 PMIC/charger/USB, Samsung panel, touch driver and boot integration. Not a kernel build, port, or flashable artifact
-    - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-      pull_request: 13
-      title: "Add evidence-gated Lumi vendor to GSI bridge"
-      state: open-draft
-      latest_status: upstream-static-audit-and-system-image-results-reported
-      assessment: upstream PR reports vendor_dlkm and odm_dlkm fingerprints identifying SM-A315G despite an SM-A315F image label; System SDK 37 versus Vendor VNDK 31; matching VNDK 31 APEX reported present, but ELF namespace and runtime compatibility unresolved. Cross-variant modules are excluded; no physical A315F boot is claimed.
-    - repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
-      pull_request: 12
-      title: "Draft: A31 GSI porting engine — intake, metadata and evidence hardening"
-      state: open-draft
-      assessment: GSI/system-image tooling; not a complete ROM build
+      pull_requests: [19, 18, 17, 14, 13, 12, 7, 2]
+      assessment: open draft engineering work; none establishes a completed A31 Android 16 ROM
   licensing:
     mt6768_repository_spdx: NOASSERTION
-    policy: README license statements do not replace file-level license verification; no upstream code or proprietary binaries imported by this review
+    policy: Verify file-level licenses and dependencies before reuse; no upstream code or proprietary binaries imported by this review
 
 release_gates:
   - device-specific-build-path-reviewed
@@ -98,17 +91,3 @@ automation_policy:
   automatic_partition_formatting: false
   automatic_flashing: false
   automatic_release_publication: false
-
-
-# Review 2026-12-09 16:07 +0100:
-# UN1CA sixteen remains pinned at 0c2ea1d; no verified A31 target is present.
-# MT6768 main is pinned at 769aea445c5653e62e76b90d3153b6b1b1159a2a.
-# Comparing immutable A31 evidence a888e4d to main shows 8 commits ahead,
-# 0 behind; the current head commit changes README only and documents A41
-# checkpoint recovery, failed compilation and unresolved USB-PD/vendor API
-# blockers. It is not A31 device integration or a bootable kernel result.
-# The A31 stock defconfig has CONFIG_ALWAYS_PERMISSIVE=y and
-# CONFIG_SECURITY_SELINUX_DEVELOP=y. The read-only auditor reports BLOCKER
-# and REVIEW respectively; successful evidence-collection CI is not a
-# secure-release approval. Keep stock source unchanged pending a separately
-# reviewed production build configuration and exact-device validation.
