@@ -1,5 +1,5 @@
 schema_version: 1
-assessment_date: "2026-12-08"
+assessment_date: "2026-12-09"
 
 device:
   manufacturer: Samsung
@@ -19,15 +19,18 @@ sources:
     role: rom-build-system
     status: blocked-no-a31-target-config-verified
     license: GPL-3.0 project license; dependencies may differ
-    notes: Generic Samsung ROM build system; public supported-device list omits SM-A315F; expected target/a31 files not found in reviewed fork branch.
+    notes: Generic Samsung ROM build system; reviewed branch does not expose a verified target/a31 configuration and the public supported-device list omits SM-A315F. Historical One UI 8 bring-up described by the MT6768 kit is not equivalent to an independently verified reusable UN1CA target in this branch.
+
   - name: MT6768 Galaxy A31 porting kit
     repository: https://github.com/Mouhamad10/mt6768-a31-porting-kit
     branch: main
-    reviewed_commit: 7de4b276072cc44261bd154a9daf788084013523
+    reviewed_commit: 85ec41e7a37b8770160f78b7ebb640df5126daea
     a31_android16_evidence_commit: a888e4d0aea9d54e93e79c9132f1461596914f3c
     role: device-specific-bringup-reference
-    status: current-head-reviewed-a41-only-delta-a31-baseline-retained-not-rom-builder
-    notes: Current branch head reviewed on 2026-12-07. Its only delta from the prior A31 evidence pin a888e4d is an A41-specific kernel-workflow patch adjustment; it explicitly disables the A31 patch stack for A41 source and defaults to SM-A415F/a41_defconfig. No new A31 ROM target or firmware evidence is supplied. A31 device/partition evidence remains tied to a888e4d.
+    status: current-head-reviewed-a41-only-delta-a31-evidence-pinned-not-rom-builder
+    license: Kernel patches GPL-2.0; scripts and documentation stated as-is upstream; verify individual file/dependency licenses before reuse
+    notes: Current main head was compared with immutable A31 evidence commit on 2026-12-09. GitHub compare reports exactly 3 commits ahead and 0 behind. The latest commit is explicitly A41 ECCCI/PD include maintenance; the current README describes the kit as a kernel porting toolbox, not a complete ROM builder. Retain A31 hardware/boot/encryption facts at a888e4d. Do not adopt flashable/recovery/vendor-writing procedures or cross-variant modules.
+
   - name: Samsung Galaxy A31 kernel
     repository: https://github.com/Mouhamad10/SM-A315F
     branch: A315FXXS5DXB1
@@ -60,7 +63,10 @@ automation_policy:
   automatic_partition_formatting: false
   automatic_flashing: false
   automatic_release_publication: false
-# Latest review note (2026-12-08)
-# The A31 kernel branch remains pinned at 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5.
-# Its workflow history includes failed experimental BPF build runs; these are not
-# evidence of a clean stock 4.14.186 build. No MIFASK kernel or ROM build is claimed.
+
+# Review 2026-12-09:
+# MT6768 kit main is 85ec41e7a37b8770160f78b7ebb640df5126daea.
+# Compare a888e4d...85ec41e reports 3 commits ahead, 0 behind;
+# current changes are not evidence of a new A31 ROM target.
+# Samsung A31 kernel remains pinned at 7094c6dc05cfe30576d0f01bf0109bcc1c369ed5.
+# No MIFASK kernel build, full ROM build, or physical boot is claimed.
