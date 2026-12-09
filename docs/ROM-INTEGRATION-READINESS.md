@@ -51,3 +51,10 @@ Historical LineageOS A31 proprietary-files metadata identifies A315FXXU1DVG8, no
 - Physical SM-A315F boot and hardware validation: not performed.
 
 Safe next action: obtain the authorized exact DXB1 AP package and CSC/build evidence for read-only local inspection. Keep proprietary images outside the public repository. No flashing, partition formatting, bootloader/recovery modification or release publication is enabled.
+
+
+## Immutable upstream device-facts provenance (2026-12-09)
+
+MIFASK now pins the exact upstream `docs/01-device-facts.md` Git blob (`872fb43f416dfe81a9d9768d851c378c73cfbd19`) at the reviewed MT6768 kit commit `769aea445c5653e62e76b90d3153b6b1b1159a2a`. CI fetches only this bounded documentation file, computes its Git blob object SHA-1, and checks required device/boot/DTBO/encryption markers. This establishes documentation provenance only; it does not inspect DXB1 AP bytes, prove partition geometry, validate runtime encryption/SDP, or establish a bootable ROM. See [Engineering Run 36](ENGINEERING-RUN-36-IMMUTABLE-UPSTREAM-DEVICE-FACTS-PROVENANCE-2026-12-09.md).
+
+The new verifier was committed, but its Actions execution was not yet visible when Run 36 was recorded. The previous main validation #221 passed before this verifier was added; it must not be cited as validation of the new check.
