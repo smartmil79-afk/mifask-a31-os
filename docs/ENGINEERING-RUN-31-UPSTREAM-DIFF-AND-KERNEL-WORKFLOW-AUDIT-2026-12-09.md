@@ -48,3 +48,9 @@ No kernel compilation, complete Android 16 build, or physical boot is claimed. N
 2. Establish image-derived partition, boot header, DTB/DTBO and AVB metadata.
 3. Define a clean kernel build with immutable source/toolchain hashes and exact `a31_defconfig`, only after the recipe is independently validated.
 4. Resolve production SELinux enforcement without breaking Samsung SDP or vendor ABI compatibility.
+
+## Follow-up head check during this run
+
+A fresh upstream pull-request listing showed PR #19 had advanced from the previously recorded head to `7024b17fdee22f0c1129e5dd93e0e259f286eb89` (still open and draft). The MIFASK manifest was updated to this exact head. The A31 stock-kernel branch was also rechecked through the GitHub branch endpoint and still resolves to `7094c6dc05cfe30576d0f01bf0109bcc1c369ed5`.
+
+The live MIFASK Actions list showed validation runs 201 and 202 in progress and run 203 queued at inspection time. Run 200 was independently inspected: all seven substantive steps succeeded and the run had no artifacts. No build result is inferred from these validation workflows.
