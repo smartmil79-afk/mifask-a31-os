@@ -7,7 +7,9 @@ on:
       - "upstream-sources.yml"
       - "docs/ROM-INTEGRATION-READINESS.md"
       - "tools/audit_upstream_readiness.py"
+      - "tools/audit_a31_bringup_evidence.py"
       - "tests/test_upstream_readiness_audit.py"
+      - "tests/test_a31_bringup_evidence.py"
       - ".github/workflows/rom-source-readiness.yml"
 
 permissions:
@@ -20,8 +22,8 @@ jobs:
       - name: Checkout MIFASK project
         uses: actions/checkout@v4
 
-      - name: Run reviewed-pin auditor regression tests
-        run: python -m unittest tests/test_upstream_readiness_audit.py -v
+      - name: Run reviewed-pin and A31 evidence regression tests
+        run: python -m unittest tests/test_upstream_readiness_audit.py tests/test_a31_bringup_evidence.py -v
 
       - name: Inspect One UI target, MT6768 kit and historical A31 Android tree
         id: inspect
@@ -39,6 +41,17 @@ jobs:
           git -C upstream-a31-kit fetch origin main --depth=1
           KIT_SHA="$(git -C upstream-a31-kit rev-parse FETCH_HEAD)"
           git -C upstream-a31-kit checkout --detach "$KIT_SHA"
+
+          # Keep the A31 Android 16 bring-up evidence separate from the newer
+          # A41-only main-branch delta. This immutable snapshot is documented
+          # in upstream-sources.yml as the A31 evidence revision.
+          A31_EVIDENCE_SHA="a888e4d0aea9d54e93e79c9132f1461596914f3c"
+          git -C upstream-a31-kit fetch origin "$A31_EVIDENCE_SHA" --depth=1
+          mkdir -p upstream-a31-evidence
+          git -C upstream-a31-kit archive "$A31_EVIDENCE_SHA" README.md docs/01-device-facts.md | tar -x -C upstream-a31-evidence
+          python tools/audit_a31_bringup_evidence.py \
+            --readme upstream-a31-evidence/README.md \
+            --device-facts upstream-a31-evidence/docs/01-device-facts.md
 
           git clone --filter=blob:none --no-checkout https://github.com/Galaxy-MT6768/android_device_samsung_a31.git upstream-a31-tree
           git -C upstream-a31-tree fetch origin thirteen --depth=1
@@ -65,22 +78,25 @@ jobs:
             echo
             echo "- UN1CA branch: sixteen"
             echo "- UN1CA commit: $UNICA_SHA"
-            echo "- A31 porting-kit branch: main"
-            echo "- A31 kit commit: $KIT_SHA"
+            echo "- A31 porting-kit branch head: $KIT_SHA"
+            echo "- Immutable A31 One UI 8 evidence commit: $A31_EVIDENCE_SHA"
             echo "- Historical A31 Android tree branch: thirteen"
             echo "- Historical A31 Android tree commit: $TREE_SHA"
             echo "- Stock SM-A315F kernel branch: A315FXXS5DXB1"
             echo "- Stock SM-A315F kernel commit: $KERNEL_SHA"
             echo "- Historical tree structural checks: **PASS**"
+            echo "- Pinned A31 Android 16 bring-up documentation checks: **PASS**"
             echo "- UN1CA target/a31 files: **$TARGET_STATUS**"
             echo
+            echo "The porting-kit maintainer documents historical One UI 8 / Android 16 bring-up on the stock DXB1 vendor. MIFASK's immutable documentation audit checks the device, boot-chain and encryption facts but does not reproduce a build or establish a physical boot."
+            echo
             if [[ "$TARGET_STATUS" == "PRESENT" ]]; then
-              echo "Target directory exists, but full device, firmware, dependency and hardware review remains required."
-              printf '%s\n' "$TARGET_FILES" | head -80
+              echo "UN1CA target directory exists, but full device, firmware, dependency and hardware review remains required."
+              printf '%s\\n' "$TARGET_FILES" | head -80
               echo "**ROM build eligibility: BLOCKED pending full integration review.**"
             else
               echo "## BLOCKED"
-              echo "No target/a31 files were found. Do not run a generic One UI build or label output as an A31 ROM."
+              echo "The inspected UN1CA branch has no target/a31 files. This does not negate the separate A31 One UI 8 bring-up evidence in the porting kit."
               echo "The historical LineageOS tree is a separate Android 13 reference."
               echo "**ROM build eligibility: CLOSED.**"
             fi
@@ -116,9 +132,9 @@ jobs:
           path: reports/readiness.md
           if-no-files-found: error
 
-      - name: Keep ROM build eligibility closed when A31 target is absent
+      - name: Keep ROM build eligibility closed when UN1CA A31 target is absent
         if: steps.inspect.outputs.target_status != 'PRESENT'
         shell: bash
         run: |
-          echo "::notice::UN1CA has no target/a31 configuration in the inspected commit."
+          echo "::notice::UN1CA has no target/a31 configuration in the inspected commit; separate upstream A31 bring-up evidence was checked."
           echo "ROM build eligibility remains CLOSED. No ROM build job is enabled."
