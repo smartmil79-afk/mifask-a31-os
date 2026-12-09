@@ -60,6 +60,9 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 33 — upstream A31 S2MU106 DTBO preflight failure analysis — 9 December 2026](docs/ENGINEERING-RUN-33-UPSTREAM-DTBO-PREFLIGHT-FAILURE-2026-12-09.md)
+
+
 - [Engineering run 32 — exact stock SELinux configuration and production build-gate reconciliation — 9 December 2026](docs/ENGINEERING-RUN-32-EXACT-STOCK-SELINUX-CONFIG-RECONCILIATION-2026-12-09.md)
 
 - [Engineering run 30 — fail-closed duplicate Kconfig assignments — 9 December 2026](docs/ENGINEERING-RUN-30-KCONFIG-DUPLICATE-ASSIGNMENT-GATE-2026-12-09.md)
