@@ -60,6 +60,9 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Engineering run 37 — provenance CI confirmed and source-readiness reconciliation — 9 December 2026](docs/ENGINEERING-RUN-37-PROVENANCE-CI-CONFIRMATION-2026-12-09.md)
+
+
 - [Engineering run 36 — immutable upstream A31 device-facts provenance gate — 9 December 2026](docs/ENGINEERING-RUN-36-IMMUTABLE-UPSTREAM-DEVICE-FACTS-PROVENANCE-2026-12-09.md)
 
 - [Engineering run 35 — upstream One UI 8 bring-up and boot-chain evidence reconciliation — 9 December 2026](docs/ENGINEERING-RUN-35-UPSTREAM-BRINGUP-AND-BOOT-CHAIN-RECONCILIATION-2026-12-09.md)
