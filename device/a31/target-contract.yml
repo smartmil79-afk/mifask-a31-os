@@ -27,6 +27,23 @@ evidence:
     ap_package_sha256: d5df32f1a536e8cc6f525c4c2d74dab41ceee09216ae5a01012bd1e649305774
     image_in_mifask_workspace: false
     status: upstream-artifact-provenance-verified-local-byte-reverification-pending
+  vendor_compatibility:
+    source_pull_request: https://github.com/Mouhamad10/mt6768-a31-porting-kit/pull/13
+    source_pull_request_state: open-draft
+    image_label_reported: SM-A315F
+    module_fingerprint_reported: SM-A315G
+    affected_partitions:
+      - vendor_dlkm
+      - odm_dlkm
+    evidence_status: upstream-report-not-locally-byte-verified
+    cross_variant_module_reuse_allowed: false
+    system_sdk_reported: 37
+    vendor_vndk_reported: 31
+    sdk_vndk_gap: 6
+    matching_vndk_apex_reported_present: true
+    elf_namespace_runtime_compatibility_verified: false
+    physical_device_boot_verified: false
+    assessment: high-risk-cross-variant-modules-and-unresolved-runtime-abi
   boot_image:
     header_version: 2
     page_size_bytes: 2048
@@ -94,6 +111,8 @@ promotion_requirements:
   - verify-boot-header-dtb-dtbo-and-kernel-placement
   - audit-installer-assertions-and-every-device-write
   - verify-stock-vendor-abi-and-required-kernel-config
+  - reject-cross-variant-vendor-dlkm-and-odm-dlkm-donors
+  - resolve-system-sdk-vndk-elf-namespace-and-runtime-service-compatibility
   - preserve-f2fs-inlinecrypt-sdp-keydata-and-keyrefuge
   - complete-firmware-extraction-and-dependency-license-review
   - establish-reproducible-build-and-artifact-provenance
