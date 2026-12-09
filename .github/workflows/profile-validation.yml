@@ -75,13 +75,17 @@ jobs:
           print("PASS: device identity, upstream pins, release gates and safety policy.")
           PY
 
+      - name: Verify immutable upstream A31 device-facts provenance
+        run: |
+          python tools/verify_upstream_device_facts.py --manifest upstream-sources.yml
+
       - name: Validate A31 target contract and firmware evidence boundaries
         run: |
           python tools/validate_a31_contract.py
 
       - name: Test A31 defconfig and SELinux enforcement source auditors
         run: |
-          python -m unittest tests/test_a31_defconfig_audit.py tests/test_selinux_enforcement_makefile.py tests/test_upstream_readiness_audit.py tests/test_a31_bringup_evidence.py tests/test_vendor_compatibility_gate.py -v
+          python -m unittest tests/test_a31_defconfig_audit.py tests/test_selinux_enforcement_makefile.py tests/test_upstream_readiness_audit.py tests/test_a31_bringup_evidence.py tests/test_vendor_compatibility_gate.py tests/test_upstream_device_facts_pin.py -v
 
       - name: Audit pinned Samsung A31 storage and SDP defconfig
         shell: bash
