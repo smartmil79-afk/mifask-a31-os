@@ -19,6 +19,7 @@ The A31-specific porting kit is more than a generic MT6768 reference: its mainta
 
 - [ROM integration readiness and blocker report](docs/ROM-INTEGRATION-READINESS.md)
 - [Engineering run 24 — Linux 6.6 preflight and hardware gaps — 9 December 2026](docs/ENGINEERING-RUN-24-LINUX66-PREFLIGHT-AND-HARDWARE-GAPS-2026-12-09.md)
+- [Engineering run 25 — stock kernel workflow reproducibility audit — 9 December 2026](docs/ENGINEERING-RUN-25-STOCK-KERNEL-WORKFLOW-AUDIT-2026-12-09.md)
 - [Engineering run 11 — strict upstream revision validation — 8 December 2026](docs/ENGINEERING-RUN-11-STRICT-REVISION-VALIDATION-2026-12-08.md)
 - [Engineering run 11 — source readiness and cross-variant evidence](docs/ENGINEERING-RUN-11-2026-12-08.md)
 - [Engineering run 12 — upstream pin provenance and CI drift audit](docs/ENGINEERING-RUN-12-2026-12-08.md)
