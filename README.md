@@ -58,6 +58,8 @@ Do not label any artifact a flashable ROM until it is built from a reviewed devi
 
 ## Latest engineering report
 
+- [Upstream A31 kit safety and licensing boundary audit — 9 December 2026](docs/UPSTREAM-A31-KIT-SAFETY-AND-LICENSING-BOUNDARY-2026-12-09.md)
+
 - [Engineering run 22 — strict stock Kconfig audit — 9 December 2026](docs/ENGINEERING-RUN-22-STRICT-KCONFIG-AUDIT-2026-12-09.md)
 - [Engineering run 19 — immutable A31 Android 16 evidence audit — 9 December 2026](docs/ENGINEERING-RUN-19-IMMUTABLE-A31-ANDROID16-EVIDENCE-2026-12-09.md)
 
