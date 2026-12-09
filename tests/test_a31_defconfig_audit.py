@@ -69,6 +69,43 @@ CONFIG_F2FS_FS=y
                     "CONFIG_F2FS_FS_ENCRYPTION"):
             self.assertIn(key, messages)
 
+    def test_conflicting_duplicate_permissive_assignment_is_blocker(self):
+        config = """
+CONFIG_SECURITY_SELINUX=y
+CONFIG_DEFAULT_SECURITY="selinux"
+CONFIG_SDP=y
+CONFIG_FSCRYPT_SDP=y
+CONFIG_CRYPTO_AES=y
+CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_MMC_CRYPTO_LEGACY=y
+CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
+CONFIG_ALWAYS_PERMISSIVE=y
+# CONFIG_ALWAYS_PERMISSIVE is not set
+"""
+        findings = audit(config)
+        self.assertTrue(any("ambiguous duplicate assignment: CONFIG_ALWAYS_PERMISSIVE" in item[1]
+                            for item in findings))
+
+    def test_duplicate_required_symbol_is_blocker_even_when_values_match(self):
+        config = """
+CONFIG_SECURITY_SELINUX=y
+CONFIG_DEFAULT_SECURITY="selinux"
+CONFIG_SDP=y
+CONFIG_FSCRYPT_SDP=y
+CONFIG_CRYPTO_AES=y
+CONFIG_CRYPTO_XTS=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_MMC_CRYPTO_LEGACY=y
+CONFIG_F2FS_FS=y
+CONFIG_F2FS_FS_ENCRYPTION=y
+CONFIG_SDP=y
+"""
+        findings = audit(config)
+        self.assertTrue(any("ambiguous duplicate assignment: CONFIG_SDP" in item[1]
+                            for item in findings))
+
     def test_selinux_default_must_be_explicit(self):
         config = """
 CONFIG_SECURITY_SELINUX=y
